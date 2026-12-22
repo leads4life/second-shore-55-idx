@@ -243,17 +243,22 @@ export function PortalPage({ alertsEnabled = false }: { alertsEnabled?: boolean 
           {msg && <p role="status">{msg}</p>}
         </section>
       )}
-      <h2>Liked ({liked.length})</h2>{liked.length === 0 ? <p className="subNote">None yet.</p> : liked.map(([k, r]) => <p key={k} className="meta"><a href={`/listing/${encodeURIComponent(k)}`}>{r.listing?.address || 'View listing'}</a></p>)}
-      <h2>Not for me ({disliked.length})</h2>{disliked.length === 0 ? <p className="subNote">None yet.</p> : disliked.map(([k, r]) => <p key={k} className="meta"><a href={`/listing/${encodeURIComponent(k)}`}>{r.listing?.address || 'View listing'}</a></p>)}
-      <h2>Hidden ({hidden.length})</h2>
+      <div className="portalSections">
+      <section className="portalSection"><h2>Liked ({liked.length})</h2>{liked.length === 0 ? <p className="subNote">None yet.</p> : liked.map(([k, r]) => <p key={k} className="meta"><a href={`/listing/${encodeURIComponent(k)}`}>{r.listing?.address || 'View listing'}</a></p>)}
+      </section>
+      <section className="portalSection"><h2>Not for me ({disliked.length})</h2>{disliked.length === 0 ? <p className="subNote">None yet.</p> : disliked.map(([k, r]) => <p key={k} className="meta"><a href={`/listing/${encodeURIComponent(k)}`}>{r.listing?.address || 'View listing'}</a></p>)}
+      </section>
+      <section className="portalSection"><h2>Hidden ({hidden.length})</h2>
       {hidden.length === 0 ? <p className="subNote">None yet.</p> : hidden.map(([key, r]) => <p key={key} className="meta">{r.listing?.address || `Listing ${key}`} <button type="button" className="reactBtn" onClick={async () => { await reactListing(key, 'unhide'); load(); }}>Unhide</button></p>)}
-      <h2>Recently viewed ({data.viewed.length}){data.viewed.length > 0 && <> {' '}<button type="button" className="btn ghost" onClick={async () => { try { await clearRecentlyViewed(); load(); } catch { setMsg('Recently viewed could not be cleared right now.'); } }}>Clear recently viewed</button></>}</h2>
+      </section>
+      <section className="portalSection"><h2>Recently viewed ({data.viewed.length}){data.viewed.length > 0 && <> {' '}<button type="button" className="btn ghost" onClick={async () => { try { await clearRecentlyViewed(); load(); } catch { setMsg('Recently viewed could not be cleared right now.'); } }}>Clear recently viewed</button></>}</h2>
       {data.viewed.length === 0 ? <p className="subNote">None yet.</p> : data.viewed.map((v, i) => {
         const key = String(v.key || '');
         const label = `${String(v.address || key)} — ${money(Number(v.price) || undefined)}`;
         return key ? <p key={i} className="meta"><a href={`/listing/${encodeURIComponent(key)}`}>{label}</a></p> : <p key={i} className="meta">{label}</p>;
       })}
-      <h2>Saved searches ({data.savedSearches.length})</h2>
+      </section>
+      <section className="portalSection portalSectionWide"><h2>Saved searches ({data.savedSearches.length})</h2>
       {!alertsEnabled && <p className="subNote">Email alerts are off until email setup is complete — saved searches and live counts work here, your frequency choice is remembered, and nothing sends until alerts are turned on and you confirm each search.</p>}
       {data.savedSearches.length === 0 && <p className="subNote">No saved searches yet — use “Save This Search” on Precision Search and it will appear here.</p>}
       {countsBusy && data.savedSearches.length > 0 && <p className="meta" role="status">Checking live counts…</p>}
@@ -302,6 +307,8 @@ export function PortalPage({ alertsEnabled = false }: { alertsEnabled?: boolean 
         </div>
         );
       })}
+      </section>
+      </div>
     </section>
   );
 }
@@ -342,7 +349,6 @@ function ContactFormWidget() {
             <h2>Call or text</h2>
             <a href={BRAND.tel} className="contactPagePhone">{BRAND.phone}</a>
             <p>{BRAND.brokerName ? <>{BRAND.brokerName}, Broker<br /></> : null}{BRAND.brokerageName}<br />{areaName()}, Florida</p>
-            <p>{BRAND.licenceLine}</p>
           </div>
           <div className="contactPageCard">
             <h2>{t('contactPrivacyTitle')}</h2>

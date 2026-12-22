@@ -21,9 +21,10 @@ export function RegionCards({ county, cities }: { county: County; cities: City[]
 export function CountySections({ counties, cities }: { counties: County[]; cities: City[] }) {
   return <>{counties.map((k) => <div key={k.slug}><h4 className="countyName"><a href={`/county/${k.slug}`}>{k.name}</a></h4><p className="homeSubIntro">{k.intro}</p><RegionCards county={k} cities={cities} /></div>)}</>;
 }
+const artHue = (slug: string) => [...slug].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 4 * 18 - 27;
 export function CityCards({ cities, hero }: { cities: City[]; hero: string }) {
   return <div className="grid browseGrid">{cities.map((c) => (
-    <a key={c.slug} className="card browseCard" href={`/community/${c.slug}`}><img className="browseImg" src={c.image || hero} alt="" loading="lazy" /><div className="cbody"><strong>{c.name}</strong><p className="meta">{cityCardMeta(c)}</p><span className="exploreBtn">See communities</span></div></a>
+    <a key={c.slug} className="card browseCard" href={`/community/${c.slug}`}><img className="browseImg" src={c.image || hero} alt="" loading="lazy" style={{ filter: `hue-rotate(${artHue(c.slug)}deg)` }} /><div className="cbody"><strong>{c.name}</strong><p className="meta">{cityCardMeta(c)}</p><span className="exploreBtn">See communities</span></div></a>
   ))}</div>;
 }
 // Other cities in the same county: the same part of the county first.

@@ -1245,3 +1245,250 @@ input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 
 .countyPage h3 { margin: 18px 0 6px; font-size: 18px; }
 .homeRegionCard .browseLinks { margin-top: 10px; }
 .ageBadge { display: inline-block; align-self: flex-start; background: #d8ebe7; color: #0c3a42; border-radius: 999px; font-size: 12.5px; font-weight: 700; padding: 3px 10px; margin: 6px 0 2px; }
+
+/* Polish pass, Dec 22, 2026 (Jeff: unbalanced areas, uneven grids,
+   everything must balance; audit POLISH-AUDIT-2026-12-22.md, 34 findings).
+   Appended last so these win at equal specificity. Layout only. */
+
+/* G1: one container width everywhere — header, body, guides, footer. */
+:root { --wrap: 1180px; }
+.pageBody, .dsPage, .cityGuideBody, .contactPage, .buyingPage, .sellingPage,
+.ourCompanyPage, .guideHeroInner, .topBarInner,
+.homePage .homeFeatured, .homeWelcomeBand .homeInner,
+.homeBrowseSection .homeInner, .homeRefineCard,
+#siteFooter .footCols, #siteFooter .footBar, #siteFooter .idxDisclaimer {
+  max-width: var(--wrap);
+}
+#topbar { padding-inline: max(20px, calc((100% - var(--wrap)) / 2 + 20px)); }
+.guideTitleBar .guideHeroInner, .guideFigure { max-width: var(--wrap); }
+
+/* G2: top bar right side carries the phone (component adds the item). */
+.topBarPhone { color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.topBarPhone:hover { text-decoration: underline; }
+
+/* G3: nav centred in the gap between logo and portal button. */
+@media (min-width: 1181px) { #mainNav { margin: 0 auto; } }
+
+/* G4: nothing rests under the floating helper on phones. */
+@media (max-width: 700px) {
+  .pageBody, .dsPage, .cityGuideBody, .contactPage, .buyingPage,
+  .sellingPage, .ourCompanyPage { padding-bottom: 104px; }
+}
+
+/* H1/D2: region and directory grids absorb uneven counts — flex rows
+   whose last row stretches (2 cards = halves, 1 card = centred half)
+   instead of orphaning a third column. */
+.grid.homeRegionGrid, .grid.browseGrid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+}
+.homeRegionGrid > .homeRegionCard, .browseGrid > .browseCard {
+  flex: 1 1 300px; max-width: calc(50% - 8px);
+}
+@media (max-width: 700px) {
+  .homeRegionGrid > .homeRegionCard, .browseGrid > .browseCard { max-width: none; flex-basis: 100%; }
+}
+
+/* H2/C5: pills are an even-gap flex row pinned to the card bottom. */
+.browseLinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.browseLinks a { margin: 0; }
+.homeRegionCard .cbody { display: flex; flex-direction: column; }
+.homeRegionCard .browseLinks { margin-top: auto; padding-top: 14px; }
+
+/* H3: intro prose centred as one column above the full-width cards. */
+.homeWelcomeBand h2, .homeWelcomePara { max-width: 74ch; margin-inline: auto; }
+
+/* H4: county headings read as headings, not a link list. */
+.countyName { font-size: 24px; font-weight: 700; margin: 30px 0 6px; }
+.countyName a { text-decoration: none; }
+.countyName a:hover { text-decoration: underline; }
+.countyName a::after { content: " →"; font-size: 16px; font-weight: 600; }
+
+/* H5: hero copy gets a readable panel over the artwork; phone actions
+   centre under the centred text. */
+.heroLive h1 { text-shadow: 0 2px 14px rgba(9,45,52,.65); }
+.heroSub { background: rgba(9,45,52,.5); padding: 10px 18px; border-radius: 12px; }
+@media (max-width: 700px) {
+  .heroPopular { justify-content: center; }
+  .heroSearch { width: 100%; }
+  .heroSearchBtn { width: 100%; }
+  .heroCall { text-align: center; }
+}
+
+/* H6: starter-card text reserves the same height in every card. */
+@media (min-width: 901px) { .homeWelcomeCard p { min-height: 4.9em; } }
+
+/* H7: tinted panel behind each county's region cards breaks the long
+   white run, like the featured band above it. */
+.homeRegionGrid { background: #f5f8f6; border: 1px solid #dbe5e3; border-radius: 12px; padding: 16px; }
+
+/* D1: card image area is a tinted placeholder, never a white void,
+   while the illustration lazy-loads. */
+.card > a, .card img, .browseImg { background: #dcebe8; }
+.browseImg { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; display: block; }
+
+/* D3: directory meta reserves two lines on phones so stacked cards
+   keep one rhythm. */
+@media (max-width: 600px) { .browseCard .cbody .meta { min-height: 2.6em; } }
+
+/* C1: thin grids balance — 1 card capped, 2 = halves, 4 = 2+2,
+   5 and 8 = 3s with a stretched last row, 7 = 3+3+centred. */
+@media (min-width: 901px) {
+  .grid:has(> :only-child) { grid-template-columns: minmax(0, 560px); }
+  .grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
+  .grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+  .grid:has(> :nth-child(5):last-child),
+  .grid:has(> :nth-child(8):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .grid:has(> :nth-child(5):last-child) > *,
+  .grid:has(> :nth-child(8):last-child) > * { grid-column: span 2; }
+  .grid:has(> :nth-child(5):last-child) > :nth-child(n+4),
+  .grid:has(> :nth-child(8):last-child) > :nth-child(n+7) { grid-column: span 3; }
+  .grid:has(> :nth-child(7):last-child) > :last-child { grid-column: 2 / 3; }
+  /* Featured/home-guide grids keep their own column counts. */
+  .grid.featuredGrid:has(> :nth-child(4):last-child),
+  .grid.homeGuideGrid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
+  .grid.featuredGrid:has(> :nth-child(5):last-child),
+  .grid.featuredGrid:has(> :nth-child(8):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .grid.featuredGrid:has(> :nth-child(5):last-child) > *,
+  .grid.featuredGrid:has(> :nth-child(8):last-child) > * { grid-column: auto; }
+  .grid.featuredGrid:has(> :nth-child(7):last-child) > :last-child { grid-column: auto; }
+}
+
+/* C2/M1: guide figure matches the body width; the illustration (no
+   text in it) cover-crops to a banner instead of floating narrow. */
+.guideFigure { padding: 18px 20px 0; margin: 0 auto; }
+.guideFigure img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+@media (max-width: 700px) { .guideFigure img { aspect-ratio: 16 / 10; } }
+
+/* C3: two widths on guide pages — prose 74ch, boxes full wrap. */
+.confirmBox { max-width: none; }
+
+/* C4: homes-on-the-market copy flexes to fill; no void in the middle. */
+.listingsInvite > div:first-child { flex: 1 1 420px; max-width: none; }
+
+/* M3: breadcrumb arrow sits with its label. */
+.crumb a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+
+/* S1/S5: search form is an even 12-column grid (2-up pairs on phones). */
+.searchForm { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; align-items: end; }
+.searchForm label, .searchForm .citySelect, .searchForm .keywordsField,
+.searchForm .sortField, .searchForm .subdivisionField { flex: none; min-width: 0; }
+.searchForm .placeTypeahead { grid-column: span 12; min-width: 0; }
+.searchForm .citySelect { grid-column: span 8; }
+.searchForm .citySelect + label { grid-column: span 4; }
+.searchForm .subdivisionField { grid-column: span 12; }
+.searchForm > label:nth-of-type(3) { grid-column: span 3; }
+.searchForm > label:nth-of-type(4), .searchForm > label:nth-of-type(5),
+.searchForm > label:nth-of-type(6) { grid-column: span 2; }
+.searchForm > label:nth-of-type(7) { grid-column: span 3; }
+.searchForm .keywordsField { grid-column: span 6; }
+.searchForm .sortField { grid-column: span 3; }
+.searchForm .searchBtn { grid-column: span 2; }
+.searchForm .refreshBtn { grid-column: span 1; }
+.searchForm .pillRow, .searchForm .presetRow, .searchForm .advDetails { grid-column: span 12; }
+.searchForm .advGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.searchForm .advGrid label { min-width: 0; }
+@media (max-width: 900px) {
+  .searchForm { grid-template-columns: repeat(6, 1fr); }
+  .searchForm .placeTypeahead, .searchForm .subdivisionField,
+  .searchForm .pillRow, .searchForm .presetRow, .searchForm .advDetails { grid-column: span 6; }
+  .searchForm .citySelect { grid-column: span 4; }
+  .searchForm .citySelect + label { grid-column: span 2; }
+  .searchForm > label:nth-of-type(3), .searchForm > label:nth-of-type(4),
+  .searchForm > label:nth-of-type(5), .searchForm > label:nth-of-type(6),
+  .searchForm > label:nth-of-type(7) { grid-column: span 2; }
+  .searchForm .keywordsField { grid-column: span 6; }
+  .searchForm .sortField { grid-column: span 3; }
+  .searchForm .searchBtn { grid-column: span 2; }
+  .searchForm .refreshBtn { grid-column: span 1; }
+  .searchForm .advGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .searchForm { grid-template-columns: repeat(2, 1fr); }
+  .searchForm .placeTypeahead, .searchForm .citySelect,
+  .searchForm .citySelect + label, .searchForm .subdivisionField,
+  .searchForm .keywordsField, .searchForm .pillRow,
+  .searchForm .presetRow, .searchForm .advDetails { grid-column: span 2; }
+  .searchForm > label:nth-of-type(3) { grid-column: span 2; }
+  .searchForm > label:nth-of-type(4), .searchForm > label:nth-of-type(5),
+  .searchForm > label:nth-of-type(6), .searchForm > label:nth-of-type(7) { grid-column: span 1; }
+  .searchForm .sortField, .searchForm .searchBtn, .searchForm .refreshBtn { grid-column: span 1; }
+  .searchForm .searchBtn { grid-column: span 2; }
+}
+
+/* S2: preset row on the same grid rhythm; Advanced is a full-width bar. */
+.presetRow { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; align-items: end; }
+.presetRow label { flex: none; min-width: 0; }
+.presetRow > label:first-of-type { grid-column: span 4; }
+.presetRow > button:nth-of-type(1) { grid-column: span 2; }
+.presetRow > label:last-of-type { grid-column: span 3; }
+.presetRow > button:nth-of-type(2), .presetRow > button:nth-of-type(3) { grid-column: span 1; }
+.presetRow .formError, .presetRow .meta { grid-column: span 12; }
+.searchForm .advDetails summary { display: block; width: 100%; box-sizing: border-box; }
+@media (max-width: 700px) {
+  .presetRow { grid-template-columns: repeat(2, 1fr); }
+  .presetRow > label:first-of-type, .presetRow > label:last-of-type { grid-column: span 2; }
+  .presetRow > button { grid-column: span 1; }
+}
+
+/* S3: save-search bar on a grid; note capped at reading width. */
+.saveSearchBar { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; }
+.saveSearchBar .alertsLabel { grid-column: span 1; align-self: center; }
+.saveSearchBar .criteriaChips { grid-column: span 2; align-self: center; }
+.saveSearchNote { grid-column: span 3; max-width: 74ch; }
+@media (max-width: 700px) {
+  .saveSearchBar { grid-template-columns: 1fr; }
+  .saveSearchBar .alertsLabel, .saveSearchBar .criteriaChips, .saveSearchNote { grid-column: span 1; }
+}
+
+/* S4: quick pills share the row evenly instead of ending ragged. */
+.pillRow .quickPill { flex: 1 1 auto; text-align: center; }
+.pillRow .quickLabel { flex: none; }
+
+/* K1: contact columns end on the same line. */
+.contactPageGrid { align-items: stretch; }
+.contactPageSide .contactPageCard { flex: 1; }
+.contactPageMain .contactPageCard { height: 100%; box-sizing: border-box; }
+
+/* K2: contact intro capped like every other page's intro. */
+.contactPage > p { max-width: 760px; }
+
+/* P-1/P-3: portal account card centred at reading width, form fills it;
+   activity sections pair up in a two-column grid. */
+.portalAccount { max-width: 760px; margin-inline: auto; }
+.portalAccount form { max-width: 560px; }
+.portalSections { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; align-items: stretch; }
+.portalSection { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0; background: #fff; }
+.portalSection h2 { margin-top: 0; }
+.portalSectionWide { grid-column: span 2; }
+@media (max-width: 800px) {
+  .portalSections { grid-template-columns: 1fr; }
+  .portalSectionWide { grid-column: span 1; }
+}
+.homeRegionGrid > .homeRegionCard, .browseGrid > .browseCard { min-width: 0; }
+.grid.browseGrid > .browseCard, .grid.homeRegionGrid > .homeRegionCard { flex: 1 1 300px; width: auto; min-width: 0; max-width: calc(50% - 8px); }
+@media (max-width: 700px) { .grid.browseGrid > .browseCard, .grid.homeRegionGrid > .homeRegionCard { max-width: none; flex-basis: 100%; } }
+/* Search label order includes the subdivision label (3rd), so the five
+   filters are labels 4-8. */
+.searchForm > label:nth-of-type(4) { grid-column: span 3; }
+.searchForm > label:nth-of-type(5), .searchForm > label:nth-of-type(6),
+.searchForm > label:nth-of-type(7) { grid-column: span 2; }
+.searchForm > label:nth-of-type(8) { grid-column: span 3; }
+@media (max-width: 900px) {
+  .searchForm > label:nth-of-type(4), .searchForm > label:nth-of-type(5),
+  .searchForm > label:nth-of-type(6), .searchForm > label:nth-of-type(7),
+  .searchForm > label:nth-of-type(8) { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .searchForm > label:nth-of-type(4) { grid-column: span 2; }
+  .searchForm > label:nth-of-type(5), .searchForm > label:nth-of-type(6),
+  .searchForm > label:nth-of-type(7), .searchForm > label:nth-of-type(8) { grid-column: span 1; }
+}
+.presetRow > label:first-of-type { grid-column: span 3; }
+.presetRow > label:last-of-type { grid-column: span 3; }
+.presetRow > button:nth-of-type(2), .presetRow > button:nth-of-type(3) { grid-column: span 2; }
+.saveSearchNameLabel { display: flex; align-items: center; gap: 8px; }
+.saveSearchName { flex: 1; min-width: 0; width: 100%; }
+@media (max-width: 700px) { .presetRow > label:first-of-type, .presetRow > label:last-of-type { grid-column: span 2; } .presetRow > button { grid-column: span 1; } }
+.searchForm > label.subdivisionField { grid-column: span 12; }
+@media (max-width: 900px) { .searchForm > label.subdivisionField { grid-column: span 6; } }
+@media (max-width: 600px) { .searchForm > label.subdivisionField { grid-column: span 2; } }
