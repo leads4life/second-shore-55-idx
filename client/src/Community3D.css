@@ -1,0 +1,107 @@
+/* Community 3D. This stylesheet rides in the lazy
+   Community3D chunk, so a guide that never offers 3D never downloads
+   it either.
+
+   The layout rule that matters: the panel never sits on top of the
+   map. Google's logo and data credits live at the edges of the map
+   element, and a bottom sheet floating over a phone screen would
+   cover exactly those. So the map and the list share the screen
+   instead — side by side when there's room, stacked when there
+   isn't — and attribution stays visible at every width. */
+
+.c3dInvite { margin: 0 0 18px; }
+.c3dButton { font-size: 17px; padding: 13px 22px; border-radius: 999px; }
+.c3dInviteNote { margin: 8px 0 0; max-width: 640px; }
+
+.c3dOverlay {
+  /* Above Joy and chat (50/51), below the listing modal (58), its
+     lightbox (59), and registration (60): a home opened from the 3D
+     list has to land on top of the 3D view, not behind it. */
+  position: fixed; inset: 0; z-index: 55;
+  display: flex; flex-direction: column;
+  background: #0b1c30; color: #123;
+  /* Phones: keep the header clear of notches and the list clear of
+     the home indicator. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.c3dOverlay[hidden] { display: none; }
+
+.c3dHeader {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.c3dTitle { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.c3dTitle strong { font-size: 19px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c3dTitle span { font-size: 13px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c3dHeaderBtns { display: flex; gap: 8px; flex: 0 0 auto; }
+.c3dHeaderBtns .btn { white-space: nowrap; }
+
+.c3dBody { flex: 1 1 auto; display: flex; min-height: 0; }
+.c3dStage { flex: 1 1 auto; position: relative; min-width: 0; min-height: 0; background: #0b1c30; }
+.c3dStage gmp-map-3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+.c3dStatus {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  margin: 0; color: #fff; font-size: 17px; text-align: center; padding: 24px;
+}
+.c3dFallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; gap: 10px;
+  padding: 32px; color: #fff; max-width: 560px;
+}
+.c3dFallback h2 { margin: 0; font-size: 24px; }
+.c3dFallback p { margin: 0; line-height: 1.55; font-size: 16px; }
+
+.c3dPanel {
+  flex: 0 0 392px; display: flex; flex-direction: column; min-height: 0;
+  background: #fff; border-left: 1px solid var(--line);
+}
+.c3dPanelScroll { overflow-y: auto; padding: 18px; -webkit-overflow-scrolling: touch; }
+.c3dPanelScroll h2 { margin: 0 0 8px; font-size: 21px; color: var(--navy); }
+.c3dAgeNote {
+  margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: #f4f7fa; font-size: 15px; line-height: 1.5;
+}
+.c3dSheetToggle { display: none; }
+
+.c3dList { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.c3dItem { border-radius: 14px; }
+.c3dItem.c3dSelected { outline: 3px solid var(--navy); outline-offset: 4px; }
+.c3dShowBtn { width: 100%; margin: 0 0 8px; text-align: left; font-size: 15px; }
+.c3dUnpinned {
+  margin: 0 0 8px; padding: 10px 12px; border: 1px dashed #9bb4b3; border-radius: 10px;
+  font-size: 14px; line-height: 1.5; color: #33494c; background: #fbfcfd;
+}
+.c3dFine { margin-top: 18px; font-size: 13px; line-height: 1.55; }
+
+/* A phone visitor who tapped the button asked for 3D, so they get it:
+   the map keeps the top of the screen and the homes scroll underneath,
+   with a toggle to give the map the whole screen. Touch targets stay
+   at least 44px, and the header wraps rather than squeezing the close
+   button out of reach. */
+@media (max-width: 860px) {
+  .c3dHeader { flex-wrap: wrap; padding: 8px 12px; }
+  .c3dTitle strong { font-size: 17px; }
+  .c3dHeaderBtns { flex-wrap: wrap; }
+  .c3dHeaderBtns .btn { min-height: 44px; padding: 10px 14px; }
+  .c3dBody { flex-direction: column; }
+  .c3dStage { flex: 1 1 52%; }
+  .c3dPanel { flex: 1 1 48%; border-left: 0; border-top: 1px solid var(--line); }
+  .c3dSheetToggle {
+    display: block; flex: 0 0 auto; width: 100%; min-height: 48px;
+    border: 0; border-bottom: 1px solid var(--line); background: #f4f7fa;
+    color: var(--navy); font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  /* Collapsed, the map takes the screen and the toggle stays reachable
+     at the bottom — the list is one tap away, never gone. */
+  .c3dListCollapsed .c3dPanel { flex: 0 0 auto; }
+  .c3dListCollapsed .c3dPanelScroll { display: none; }
+  .c3dShowBtn { min-height: 44px; }
+  /* No map to show: the explanation shouldn't hog half a phone. */
+  .c3dNoMap .c3dStage { flex: 0 0 auto; min-height: 220px; }
+  .c3dNoMap .c3dPanel { flex: 1 1 auto; }
+  .c3dFallback { padding: 20px; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c3dOverlay *, .c3dInvite * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

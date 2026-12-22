@@ -1,0 +1,2186 @@
+{
+ "about": "The checked 55+ list. The listing filter (lib/age55.js) reads it. names = subdivision names the MLS uses for the community; contains = distinctive wording that is safe to match inside a longer name; condo = the MLS often adds the word Condo to the name; sectionsOnly = only the sections named are 55+, so nothing else in the community matches; feedCities = the mailing cities the MLS may file it under. Add a community only after confirming its age rules with the association.",
+ "checked": "2026-12-22",
+ "communities": [
+  {
+   "slug": "buena-vida",
+   "name": "Buena Vida",
+   "city": "wellington",
+   "feedCities": [
+    "Wellington",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Buena Vida"
+   ],
+   "contains": [
+    "buena vida"
+   ]
+  },
+  {
+   "slug": "mayfair-at-wellington",
+   "name": "Mayfair at Wellington",
+   "city": "wellington",
+   "feedCities": [
+    "Wellington",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Mayfair at Wellington",
+    "Mayfair"
+   ],
+   "contains": [
+    "mayfair at wellington"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "cresswind-palm-beach",
+   "name": "Cresswind Palm Beach",
+   "city": "westlake",
+   "feedCities": [
+    "Westlake",
+    "Loxahatchee",
+    "The Acreage",
+    "Loxahatchee Groves",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Cresswind Palm Beach",
+    "Cresswind",
+    "Cresswind Palm Beach at Westlake"
+   ],
+   "contains": [
+    "cresswind"
+   ]
+  },
+  {
+   "slug": "murry-hills",
+   "name": "Murry Hills",
+   "city": "lake-worth-beach",
+   "feedCities": [
+    "Lake Worth",
+    "Lake Worth Beach",
+    "Greenacres",
+    "Palm Springs",
+    "Atlantis",
+    "Wellington"
+   ],
+   "names": [
+    "Murry Hills",
+    "Murray Hills"
+   ],
+   "contains": [
+    "murry hills",
+    "murray hills"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "lakeside-point-gardens",
+   "name": "Lakeside Point Gardens",
+   "city": "lake-worth-beach",
+   "feedCities": [
+    "Lake Worth",
+    "Lake Worth Beach",
+    "Greenacres",
+    "Palm Springs",
+    "Atlantis",
+    "Wellington"
+   ],
+   "names": [
+    "Lakeside Point Gardens",
+    "Lakeside Point"
+   ],
+   "contains": [
+    "lakeside point gardens"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "bellaggio",
+   "name": "Bellaggio",
+   "city": "lake-worth",
+   "feedCities": [
+    "Lake Worth",
+    "Lake Worth Beach",
+    "Greenacres",
+    "Palm Springs",
+    "Atlantis",
+    "Wellington"
+   ],
+   "names": [
+    "Bellaggio"
+   ],
+   "contains": [
+    "bellaggio"
+   ]
+  },
+  {
+   "slug": "valencia-shores",
+   "name": "Valencia Shores",
+   "city": "lake-worth",
+   "feedCities": [
+    "Lake Worth",
+    "Lake Worth Beach",
+    "Greenacres",
+    "Palm Springs",
+    "Atlantis",
+    "Wellington",
+    "Boynton Beach"
+   ],
+   "names": [
+    "Valencia Shores"
+   ],
+   "contains": [
+    "valencia shores"
+   ]
+  },
+  {
+   "slug": "villaggio-lake-worth",
+   "name": "Villaggio",
+   "city": "lake-worth",
+   "feedCities": [
+    "Lake Worth",
+    "Lake Worth Beach",
+    "Greenacres",
+    "Palm Springs",
+    "Atlantis",
+    "Wellington"
+   ],
+   "names": [
+    "Villaggio",
+    "Villaggio Isles"
+   ]
+  },
+  {
+   "slug": "covered-bridge",
+   "name": "Covered Bridge",
+   "city": "lake-worth",
+   "feedCities": [
+    "Lake Worth",
+    "Lake Worth Beach",
+    "Greenacres",
+    "Palm Springs",
+    "Atlantis",
+    "Wellington"
+   ],
+   "names": [
+    "Covered Bridge"
+   ],
+   "contains": [
+    "covered bridge"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "lake-clarke-gardens",
+   "name": "Lake Clarke Gardens",
+   "city": "palm-springs",
+   "feedCities": [
+    "Lake Worth",
+    "Lake Worth Beach",
+    "Greenacres",
+    "Palm Springs",
+    "Atlantis",
+    "Wellington",
+    "Lake Clarke Shores",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Lake Clarke Gardens"
+   ],
+   "contains": [
+    "lake clarke gardens"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "dudley-villas",
+   "name": "Dudley Villas",
+   "city": "greenacres",
+   "feedCities": [
+    "Greenacres",
+    "Lake Worth",
+    "West Palm Beach",
+    "Palm Springs"
+   ],
+   "names": [
+    "Dudley Villas",
+    "Dudley Villas of Cresthaven"
+   ],
+   "contains": [
+    "dudley villas"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "park-pointe",
+   "name": "Park Pointe",
+   "city": "greenacres",
+   "feedCities": [
+    "Greenacres",
+    "Lake Worth"
+   ],
+   "names": [
+    "Park Pointe",
+    "Park Pointe Greenacres"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "lucerne-homes-east",
+   "name": "Lucerne Homes East",
+   "city": "greenacres",
+   "feedCities": [
+    "Greenacres",
+    "Lake Worth",
+    "West Palm Beach",
+    "Palm Springs"
+   ],
+   "names": [
+    "Lucerne Homes East"
+   ],
+   "contains": [
+    "lucerne homes east"
+   ]
+  },
+  {
+   "slug": "baywinds",
+   "name": "Baywinds",
+   "city": "west-palm-beach",
+   "feedCities": [
+    "West Palm Beach",
+    "Haverhill",
+    "Unincorporated",
+    "Royal Palm Beach"
+   ],
+   "names": [
+    "Baywinds",
+    "Mezzano at Baywinds",
+    "Mezzano"
+   ],
+   "contains": [
+    "baywinds"
+   ]
+  },
+  {
+   "slug": "century-village-west-palm-beach",
+   "name": "Century Village (West Palm Beach)",
+   "city": "west-palm-beach",
+   "feedCities": [
+    "West Palm Beach",
+    "Haverhill",
+    "Unincorporated"
+   ],
+   "names": [
+    "Century Village"
+   ],
+   "contains": [
+    "century village"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "cypress-lakes",
+   "name": "Cypress Lakes",
+   "city": "west-palm-beach",
+   "feedCities": [
+    "West Palm Beach",
+    "Haverhill",
+    "Unincorporated"
+   ],
+   "names": [
+    "Cypress Lakes"
+   ]
+  },
+  {
+   "slug": "golden-lakes-village",
+   "name": "Golden Lakes Village",
+   "city": "west-palm-beach",
+   "feedCities": [
+    "West Palm Beach",
+    "Haverhill",
+    "Unincorporated",
+    "Royal Palm Beach"
+   ],
+   "names": [
+    "Golden Lakes Village",
+    "Golden Lakes"
+   ],
+   "contains": [
+    "golden lakes village",
+    "golden lake village"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "boca-lakes",
+   "name": "Boca Lakes",
+   "city": "boca-raton",
+   "feedCities": [
+    "Boca Raton"
+   ],
+   "names": [
+    "Boca Lakes"
+   ],
+   "contains": [
+    "boca lakes"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "century-village-boca-raton",
+   "name": "Century Village (Boca Raton)",
+   "city": "boca-raton",
+   "feedCities": [
+    "Boca Raton"
+   ],
+   "names": [
+    "Century Village"
+   ],
+   "contains": [
+    "century village"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "whisper-walk",
+   "name": "Whisper Walk",
+   "city": "boca-raton",
+   "feedCities": [
+    "Boca Raton"
+   ],
+   "names": [
+    "Whisper Walk",
+    "Whisper Walk Parklane"
+   ],
+   "contains": [
+    "whisper walk"
+   ]
+  },
+  {
+   "slug": "boca-flores",
+   "name": "Boca Flores",
+   "city": "boca-raton",
+   "feedCities": [
+    "Boca Raton"
+   ],
+   "names": [
+    "Boca Flores"
+   ],
+   "contains": [
+    "boca flores"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "rainberry-bay",
+   "name": "Rainberry Bay",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Rainberry Bay"
+   ],
+   "contains": [
+    "rainberry bay"
+   ]
+  },
+  {
+   "slug": "delray-villas",
+   "name": "Delray Villas",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Delray Villas Plat 4",
+    "Delray Villas Plat 5",
+    "Delray Villas Plat 4 & 5",
+    "Delray Villas Pl 4",
+    "Delray Villas Pl 5"
+   ],
+   "sectionsOnly": true
+  },
+  {
+   "slug": "boca-delray-golf-country-club",
+   "name": "Boca Delray Golf & Country Club",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach",
+    "Boca Raton"
+   ],
+   "names": [
+    "Boca Delray",
+    "Boca Delray Golf & Country Club",
+    "Boca Delray Golf and Country Club"
+   ],
+   "contains": [
+    "boca delray golf",
+    "boca delray country club"
+   ]
+  },
+  {
+   "slug": "lakes-of-delray",
+   "name": "Lakes of Delray",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Lakes of Delray"
+   ],
+   "contains": [
+    "lakes of delray"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "kings-point",
+   "name": "Kings Point",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Kings Point"
+   ],
+   "contains": [
+    "kings point"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "high-point-of-delray",
+   "name": "High Point of Delray",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "High Point of Delray Section 2",
+    "High Point of Delray Section 7",
+    "High Point of Delray Sec 2",
+    "High Point of Delray Sec 7",
+    "High Point of Delray Beach Section 2",
+    "High Point of Delray Beach Section 7"
+   ],
+   "sectionsOnly": true,
+   "condo": true
+  },
+  {
+   "slug": "palm-greens",
+   "name": "Palm Greens",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Palm Greens",
+    "Palm Greens at Villa Del Ray"
+   ],
+   "contains": [
+    "palm greens"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "huntington-pointe",
+   "name": "Huntington Pointe",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Huntington Pointe"
+   ],
+   "contains": [
+    "huntington pointe"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "huntington-lakes",
+   "name": "Huntington Lakes",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Huntington Lakes"
+   ],
+   "contains": [
+    "huntington lakes"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "abbey-village",
+   "name": "Abbey Village",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Abbey Village",
+    "Villages of Oriole Abbey"
+   ],
+   "contains": [
+    "abbey village",
+    "villages of oriole abbey"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "pines-of-delray",
+   "name": "The Pines of Delray",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "The Pines of Delray",
+    "Pines of Delray"
+   ],
+   "exclude": [
+    "north",
+    "west"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "floral-lakes",
+   "name": "Floral Lakes",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Floral Lakes"
+   ]
+  },
+  {
+   "slug": "valencia-falls",
+   "name": "Valencia Falls",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Valencia Falls"
+   ],
+   "contains": [
+    "valencia falls"
+   ]
+  },
+  {
+   "slug": "valencia-palms",
+   "name": "Valencia Palms",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Valencia Palms"
+   ],
+   "contains": [
+    "valencia palms"
+   ]
+  },
+  {
+   "slug": "villa-borghese",
+   "name": "Villa Borghese",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Villa Borghese"
+   ],
+   "contains": [
+    "villa borghese"
+   ]
+  },
+  {
+   "slug": "villaggio-reserve",
+   "name": "Villaggio Reserve",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Villaggio Reserve"
+   ],
+   "contains": [
+    "villaggio reserve"
+   ]
+  },
+  {
+   "slug": "vizcaya",
+   "name": "Vizcaya",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Vizcaya"
+   ]
+  },
+  {
+   "slug": "pine-ridge-at-delray-beach",
+   "name": "Pine Ridge at Delray Beach",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Pine Ridge at Delray Beach",
+    "Pine Ridge at Delray"
+   ],
+   "contains": [
+    "pine ridge at delray"
+   ]
+  },
+  {
+   "slug": "las-verdes",
+   "name": "Las Verdes",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Las Verdes"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "tropic-bay",
+   "name": "Tropic Bay",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Tropic Bay"
+   ],
+   "contains": [
+    "tropic bay"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "delray-trails",
+   "name": "Delray Trails",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Delray Trails"
+   ],
+   "contains": [
+    "delray trails"
+   ]
+  },
+  {
+   "slug": "avalon-trails",
+   "name": "Avalon Trails",
+   "city": "delray-beach",
+   "feedCities": [
+    "Delray Beach"
+   ],
+   "names": [
+    "Avalon Trails",
+    "Avalon Trails at Villages of Oriole"
+   ],
+   "contains": [
+    "avalon trails"
+   ]
+  },
+  {
+   "slug": "valencia-bay",
+   "name": "Valencia Bay",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach",
+    "Boca Raton",
+    "Delray Beach",
+    "Lake Worth"
+   ],
+   "names": [
+    "Valencia Bay"
+   ],
+   "contains": [
+    "valencia bay"
+   ]
+  },
+  {
+   "slug": "valencia-reserve",
+   "name": "Valencia Reserve",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Valencia Reserve"
+   ],
+   "contains": [
+    "valencia reserve"
+   ]
+  },
+  {
+   "slug": "valencia-pointe",
+   "name": "Valencia Pointe",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Valencia Pointe"
+   ],
+   "contains": [
+    "valencia pointe"
+   ]
+  },
+  {
+   "slug": "valencia-cove",
+   "name": "Valencia Cove",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Valencia Cove"
+   ],
+   "contains": [
+    "valencia cove"
+   ]
+  },
+  {
+   "slug": "valencia-grand",
+   "name": "Valencia Grand",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Valencia Grand"
+   ],
+   "contains": [
+    "valencia grand"
+   ]
+  },
+  {
+   "slug": "valencia-isles",
+   "name": "Valencia Isles",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Valencia Isles"
+   ],
+   "contains": [
+    "valencia isles"
+   ]
+  },
+  {
+   "slug": "valencia-lakes",
+   "name": "Valencia Lakes",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Valencia Lakes"
+   ],
+   "contains": [
+    "valencia lakes"
+   ]
+  },
+  {
+   "slug": "valencia-sound",
+   "name": "Valencia Sound",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach",
+    "Boca Raton",
+    "Delray Beach",
+    "Lake Worth"
+   ],
+   "names": [
+    "Valencia Sound"
+   ],
+   "contains": [
+    "valencia sound"
+   ]
+  },
+  {
+   "slug": "aberdeen",
+   "name": "Aberdeen (55+ villages)",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Coves at Aberdeen",
+    "Harbours at Aberdeen",
+    "Isles at Aberdeen",
+    "Landings at Aberdeen",
+    "Moorings at Aberdeen",
+    "Shores at Aberdeen",
+    "Addison Green at Aberdeen",
+    "Brittany Lakes at Aberdeen",
+    "Oxford Place at Aberdeen",
+    "Turnberry Isle at Aberdeen",
+    "Aberdeen Coves",
+    "Aberdeen Harbours",
+    "Aberdeen Isles",
+    "Aberdeen Landings",
+    "Aberdeen Moorings",
+    "Aberdeen Shores",
+    "Aberdeen Addison Green",
+    "Aberdeen Brittany Lakes",
+    "Aberdeen Oxford Place",
+    "Aberdeen Turnberry Isle"
+   ],
+   "sectionsOnly": true
+  },
+  {
+   "slug": "banyan-springs",
+   "name": "Banyan Springs",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Banyan Springs"
+   ],
+   "contains": [
+    "banyan springs"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "boynton-leisureville",
+   "name": "Boynton Leisureville",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Boynton Leisureville"
+   ],
+   "contains": [
+    "boynton leisureville"
+   ]
+  },
+  {
+   "slug": "palm-beach-leisureville",
+   "name": "Palm Beach Leisureville",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Palm Beach Leisureville",
+    "Leisureville",
+    "Leisureville Lake"
+   ],
+   "contains": [
+    "palm beach leisureville",
+    "leisureville lake"
+   ]
+  },
+  {
+   "slug": "cascade-lakes",
+   "name": "Cascade Lakes",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Cascade Lakes"
+   ],
+   "contains": [
+    "cascade lakes"
+   ]
+  },
+  {
+   "slug": "coral-lakes",
+   "name": "Coral Lakes",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Coral Lakes"
+   ],
+   "contains": [
+    "coral lakes"
+   ]
+  },
+  {
+   "slug": "greentree-villas",
+   "name": "Greentree Villas",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Greentree Villas",
+    "Green Tree Villas"
+   ],
+   "contains": [
+    "greentree villas"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "indian-spring",
+   "name": "Indian Spring",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Indian Spring",
+    "Indian Spring Country Club"
+   ],
+   "contains": [
+    "indian spring"
+   ]
+  },
+  {
+   "slug": "majestic-isles",
+   "name": "Majestic Isles",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Majestic Isles"
+   ],
+   "contains": [
+    "majestic isles"
+   ]
+  },
+  {
+   "slug": "mirror-lakes",
+   "name": "Mirror Lakes",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Mirror Lakes"
+   ]
+  },
+  {
+   "slug": "palm-isles",
+   "name": "Palm Isles",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Palm Isles"
+   ],
+   "contains": [
+    "palm isles"
+   ],
+   "exclude": [
+    "west"
+   ]
+  },
+  {
+   "slug": "pine-tree-village",
+   "name": "Pine Tree Village",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Pine Tree Village"
+   ],
+   "contains": [
+    "pine tree village"
+   ]
+  },
+  {
+   "slug": "ponte-vecchio",
+   "name": "Ponte Vecchio",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Ponte Vecchio"
+   ],
+   "contains": [
+    "ponte vecchio"
+   ],
+   "exclude": [
+    "west"
+   ]
+  },
+  {
+   "slug": "ponte-vecchio-west",
+   "name": "Ponte Vecchio West",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Ponte Vecchio West"
+   ],
+   "contains": [
+    "ponte vecchio west"
+   ]
+  },
+  {
+   "slug": "san-marco",
+   "name": "San Marco",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "San Marco"
+   ]
+  },
+  {
+   "slug": "snug-harbor-gardens",
+   "name": "Snug Harbor Gardens",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Snug Harbor Gardens"
+   ],
+   "contains": [
+    "snug harbor gardens"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "sterling-village",
+   "name": "Sterling Village",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Sterling Village"
+   ],
+   "contains": [
+    "sterling village"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "sun-valley-east",
+   "name": "Sun Valley East",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Sun Valley East"
+   ],
+   "contains": [
+    "sun valley east"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "the-cascades",
+   "name": "The Cascades",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "The Cascades",
+    "Cascades"
+   ]
+  },
+  {
+   "slug": "tivoli-lakes",
+   "name": "Tivoli Lakes",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Tivoli Lakes"
+   ],
+   "contains": [
+    "tivoli lakes"
+   ]
+  },
+  {
+   "slug": "tivoli-reserve",
+   "name": "Tivoli Reserve",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Tivoli Reserve"
+   ],
+   "contains": [
+    "tivoli reserve"
+   ]
+  },
+  {
+   "slug": "tuscany-bay",
+   "name": "Tuscany Bay",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Tuscany Bay"
+   ],
+   "contains": [
+    "tuscany bay"
+   ]
+  },
+  {
+   "slug": "venetian-isles",
+   "name": "Venetian Isles",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Venetian Isles"
+   ],
+   "contains": [
+    "venetian isles"
+   ]
+  },
+  {
+   "slug": "village-royale-on-the-green",
+   "name": "Village Royale on the Green",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Village Royale on the Green",
+    "Village Royale"
+   ],
+   "contains": [
+    "village royale"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "lakeridge-greens",
+   "name": "Lakeridge Greens",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Lakeridge Greens"
+   ],
+   "contains": [
+    "lakeridge greens"
+   ]
+  },
+  {
+   "slug": "lakeridge-falls",
+   "name": "Lakeridge Falls",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Lakeridge Falls"
+   ],
+   "contains": [
+    "lakeridge falls"
+   ]
+  },
+  {
+   "slug": "hampton-lakes",
+   "name": "Hampton Lakes",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Hampton Lakes"
+   ]
+  },
+  {
+   "slug": "avalon-estates",
+   "name": "Avalon Estates",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Avalon Estates"
+   ],
+   "contains": [
+    "avalon estates"
+   ]
+  },
+  {
+   "slug": "high-point-boynton-beach",
+   "name": "High Point (Boynton Beach)",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "High Point",
+    "High Point of Boynton Beach",
+    "High Point Boynton Beach"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "bent-tree-villas-west",
+   "name": "Bent Tree Villas West",
+   "city": "boynton-beach",
+   "feedCities": [
+    "Boynton Beach"
+   ],
+   "names": [
+    "Bent Tree Villas West",
+    "Bent Tree Villas"
+   ],
+   "contains": [
+    "bent tree villas west"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "village-walk",
+   "name": "Village Walk",
+   "city": "royal-palm-beach",
+   "feedCities": [
+    "Royal Palm Beach"
+   ],
+   "names": [
+    "Village Walk"
+   ]
+  },
+  {
+   "slug": "greenway-village",
+   "name": "Greenway Village",
+   "city": "royal-palm-beach",
+   "feedCities": [
+    "Royal Palm Beach",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Greenway Village",
+    "Greenway Village North",
+    "Greenway Village South"
+   ],
+   "contains": [
+    "greenway village"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "strathmore-gate-west",
+   "name": "Strathmore Gate West",
+   "city": "royal-palm-beach",
+   "feedCities": [
+    "Royal Palm Beach",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Strathmore Gate West"
+   ],
+   "contains": [
+    "strathmore gate west"
+   ]
+  },
+  {
+   "slug": "strathmore-gate",
+   "name": "Strathmore Gate (Gate 1)",
+   "city": "royal-palm-beach",
+   "feedCities": [
+    "Royal Palm Beach",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Strathmore Gate",
+    "Strathmore Gate East"
+   ],
+   "exclude": [
+    "west"
+   ]
+  },
+  {
+   "slug": "regency-at-avenir",
+   "name": "Regency at Avenir",
+   "city": "palm-beach-gardens",
+   "feedCities": [
+    "Palm Beach Gardens",
+    "West Palm Beach"
+   ],
+   "names": [
+    "Regency at Avenir",
+    "Avenir Regency"
+   ],
+   "contains": [
+    "regency at avenir"
+   ]
+  },
+  {
+   "slug": "century-village-pembroke-pines",
+   "name": "Century Village (Pembroke Pines)",
+   "city": "pembroke-pines",
+   "feedCities": [
+    "Pembroke Pines",
+    "Hollywood"
+   ],
+   "names": [
+    "Century Village",
+    "Century Village at Pembroke Pines"
+   ],
+   "contains": [
+    "century village"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "hollybrook",
+   "name": "Hollybrook Golf and Tennis Club",
+   "city": "pembroke-pines",
+   "feedCities": [
+    "Pembroke Pines",
+    "Hollywood"
+   ],
+   "names": [
+    "Hollybrook",
+    "Hollybrook Golf and Tennis Club",
+    "Hollybrook Golf & Tennis",
+    "Hollybrook Golf & Tennis Club"
+   ],
+   "contains": [
+    "hollybrook"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "park-place-pembroke-pines",
+   "name": "Park Place",
+   "city": "pembroke-pines",
+   "feedCities": [
+    "Pembroke Pines"
+   ],
+   "names": [
+    "Park Place",
+    "Park Place Pembroke Pines",
+    "Park Place at Pembroke Pines"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "colony-point",
+   "name": "Colony Point",
+   "city": "pembroke-pines",
+   "feedCities": [
+    "Pembroke Pines",
+    "Hollywood"
+   ],
+   "names": [
+    "Colony Point"
+   ],
+   "contains": [
+    "colony point"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "century-village-east",
+   "name": "Century Village East",
+   "city": "deerfield-beach",
+   "feedCities": [
+    "Deerfield Beach"
+   ],
+   "names": [
+    "Century Village East",
+    "Century Village",
+    "Century Village East Deerfield Beach"
+   ],
+   "contains": [
+    "century village"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "kings-point-tamarac",
+   "name": "Kings Point (Tamarac)",
+   "city": "tamarac",
+   "feedCities": [
+    "Tamarac",
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Kings Point",
+    "Kings Point in Tamarac"
+   ],
+   "contains": [
+    "kings point"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "lime-bay",
+   "name": "Lime Bay",
+   "city": "tamarac",
+   "feedCities": [
+    "Tamarac",
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Lime Bay"
+   ],
+   "contains": [
+    "lime bay"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "bermuda-club",
+   "name": "Bermuda Club",
+   "city": "tamarac",
+   "feedCities": [
+    "Tamarac",
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Bermuda Club"
+   ],
+   "contains": [
+    "bermuda club"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "isles-of-tamarac",
+   "name": "Isles of Tamarac",
+   "city": "tamarac",
+   "feedCities": [
+    "Tamarac",
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Isles of Tamarac"
+   ],
+   "contains": [
+    "isles of tamarac"
+   ]
+  },
+  {
+   "slug": "wynmoor-village",
+   "name": "Wynmoor Village",
+   "city": "coconut-creek",
+   "feedCities": [
+    "Coconut Creek",
+    "Pompano Beach"
+   ],
+   "names": [
+    "Wynmoor",
+    "Wynmoor Village"
+   ],
+   "contains": [
+    "wynmoor"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "oriole-gardens",
+   "name": "Oriole Gardens",
+   "city": "margate",
+   "feedCities": [
+    "Margate"
+   ],
+   "names": [
+    "Oriole Gardens"
+   ],
+   "contains": [
+    "oriole gardens"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "paradise-gardens",
+   "name": "Paradise Gardens",
+   "city": "margate",
+   "feedCities": [
+    "Margate"
+   ],
+   "names": [
+    "Paradise Gardens"
+   ],
+   "contains": [
+    "paradise gardens"
+   ]
+  },
+  {
+   "slug": "sunrise-lakes",
+   "name": "Sunrise Lakes",
+   "city": "sunrise",
+   "feedCities": [
+    "Sunrise",
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Sunrise Lakes",
+    "Sunrise Lakes Phase 1",
+    "Sunrise Lakes Phase 2",
+    "Sunrise Lakes Phase 3",
+    "Sunrise Lakes Phase 4"
+   ],
+   "contains": [
+    "sunrise lakes"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "lauderdale-west",
+   "name": "Lauderdale West",
+   "city": "plantation",
+   "feedCities": [
+    "Plantation",
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Lauderdale West"
+   ],
+   "contains": [
+    "lauderdale west"
+   ]
+  },
+  {
+   "slug": "four-seasons-at-parkland",
+   "name": "Four Seasons at Parkland",
+   "city": "parkland",
+   "feedCities": [
+    "Parkland"
+   ],
+   "names": [
+    "Four Seasons at Parkland",
+    "Four Seasons"
+   ],
+   "contains": [
+    "four seasons at parkland"
+   ]
+  },
+  {
+   "slug": "lauderdale-oaks",
+   "name": "Lauderdale Oaks",
+   "city": "lauderdale-lakes",
+   "feedCities": [
+    "Lauderdale Lakes",
+    "Fort Lauderdale",
+    "Lauderhill"
+   ],
+   "names": [
+    "Lauderdale Oaks"
+   ],
+   "contains": [
+    "lauderdale oaks"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "hawaiian-gardens",
+   "name": "Hawaiian Gardens",
+   "city": "lauderdale-lakes",
+   "feedCities": [
+    "Lauderdale Lakes",
+    "Fort Lauderdale",
+    "Lauderhill"
+   ],
+   "names": [
+    "Hawaiian Gardens"
+   ],
+   "contains": [
+    "hawaiian gardens"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "castle-gardens",
+   "name": "Castle Gardens",
+   "city": "lauderhill",
+   "feedCities": [
+    "Lauderhill",
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Castle Gardens",
+    "Castle Garden"
+   ],
+   "contains": [
+    "castle gardens",
+    "castle garden"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "leisureville-pompano-beach",
+   "name": "Leisureville",
+   "city": "pompano-beach",
+   "feedCities": [
+    "Pompano Beach"
+   ],
+   "names": [
+    "Leisureville",
+    "Leisureville of Pompano",
+    "Pompano Beach Leisureville"
+   ],
+   "contains": [
+    "leisureville"
+   ]
+  },
+  {
+   "slug": "meadowbrook-lakes",
+   "name": "Meadowbrook Lakes",
+   "city": "dania-beach",
+   "feedCities": [
+    "Dania Beach",
+    "Dania"
+   ],
+   "names": [
+    "Meadowbrook Lakes"
+   ],
+   "contains": [
+    "meadowbrook lakes"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "gulfstream-garden",
+   "name": "Gulfstream Garden",
+   "city": "hallandale-beach",
+   "feedCities": [
+    "Hallandale Beach",
+    "Hallandale"
+   ],
+   "names": [
+    "Gulfstream Garden",
+    "Gulfstream Gardens"
+   ],
+   "contains": [
+    "gulfstream garden",
+    "gulfstream gardens"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "coral-ridge-towers",
+   "name": "Coral Ridge Towers",
+   "city": "fort-lauderdale",
+   "feedCities": [
+    "Fort Lauderdale"
+   ],
+   "names": [
+    "Coral Ridge Towers",
+    "Coral Ridge Towers North",
+    "Coral Ridge Towers South"
+   ],
+   "contains": [
+    "coral ridge towers"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "star-lakes-estates",
+   "name": "Star Lakes Estates",
+   "city": "miami",
+   "feedCities": [
+    "Miami",
+    "North Miami Beach",
+    "Miami Gardens",
+    "Unincorporated Dade County"
+   ],
+   "names": [
+    "Star Lakes Estates",
+    "Star Lakes",
+    "Star Lake Estates"
+   ],
+   "contains": [
+    "star lakes",
+    "star lake estates"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "biscaya",
+   "name": "Biscaya",
+   "city": "aventura",
+   "feedCities": [
+    "Aventura",
+    "Miami",
+    "North Miami Beach"
+   ],
+   "names": [
+    "Biscaya",
+    "Biscaya I",
+    "Biscaya II",
+    "Biscaya III",
+    "Biscaya IV"
+   ],
+   "contains": [
+    "biscaya"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "gateway-west",
+   "name": "Gateway West",
+   "city": "homestead",
+   "feedCities": [
+    "Homestead",
+    "Florida City"
+   ],
+   "names": [
+    "Gateway West",
+    "Gateway West Condo"
+   ],
+   "contains": [
+    "gateway west"
+   ]
+  },
+  {
+   "slug": "vista-pines",
+   "name": "Vista Pines",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart"
+   ],
+   "names": [
+    "Vista Pines"
+   ],
+   "contains": [
+    "vista pines"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "monterey-yacht-country-club",
+   "name": "Monterey Yacht & Country Club",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart"
+   ],
+   "names": [
+    "Monterey Yacht & Country Club",
+    "Monterey Yacht and Country Club",
+    "Monterey Yacht"
+   ],
+   "contains": [
+    "monterey yacht"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "cedar-pointe-villages",
+   "name": "Cedar Pointe Villages",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart"
+   ],
+   "names": [
+    "Cedar Pointe Villages",
+    "Cedar Pointe",
+    "Cedar Pointe Village"
+   ],
+   "contains": [
+    "cedar pointe"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "kingswood-stuart",
+   "name": "Kingswood",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart"
+   ],
+   "names": [
+    "Kingswood",
+    "Kingswood Condominiums"
+   ],
+   "contains": [
+    "kingswood"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "circle-bay-yacht-club",
+   "name": "Circle Bay Yacht Club",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart",
+    "Palm City"
+   ],
+   "names": [
+    "Circle Bay Yacht Club",
+    "Circle Bay"
+   ],
+   "contains": [
+    "circle bay"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "the-windjammer",
+   "name": "The Windjammer",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart",
+    "Palm City"
+   ],
+   "names": [
+    "The Windjammer",
+    "Windjammer"
+   ],
+   "contains": [
+    "windjammer"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "vista-del-lago",
+   "name": "Vista del Lago",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart"
+   ],
+   "names": [
+    "Vista del Lago"
+   ],
+   "contains": [
+    "vista del lago"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "montego-cove",
+   "name": "Montego Cove",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart"
+   ],
+   "names": [
+    "Montego Cove"
+   ],
+   "contains": [
+    "montego cove"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "pinelake-gardens",
+   "name": "Pinelake Gardens and Estates",
+   "city": "stuart",
+   "feedCities": [
+    "Stuart"
+   ],
+   "names": [
+    "Pinelake Gardens",
+    "Pinelake Gardens & Estates",
+    "Pinelake Gardens and Estates"
+   ],
+   "contains": [
+    "pinelake gardens"
+   ]
+  },
+  {
+   "slug": "sea-pines-hobe-sound",
+   "name": "Sea Pines",
+   "city": "hobe-sound",
+   "feedCities": [
+    "Hobe Sound"
+   ],
+   "names": [
+    "Sea Pines"
+   ],
+   "contains": [
+    "sea pines"
+   ]
+  },
+  {
+   "slug": "kings-isle",
+   "name": "Kings Isle",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Kings Isle"
+   ],
+   "contains": [
+    "kings isle"
+   ]
+  },
+  {
+   "slug": "cascades-at-st-lucie-west",
+   "name": "Cascades at St. Lucie West",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Cascades at St. Lucie West",
+    "Cascades at St Lucie West",
+    "Cascades",
+    "The Cascades"
+   ],
+   "contains": [
+    "cascades at st lucie west"
+   ]
+  },
+  {
+   "slug": "vitalia-at-tradition",
+   "name": "Vitalia at Tradition",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Vitalia at Tradition",
+    "Vitalia"
+   ],
+   "contains": [
+    "vitalia"
+   ]
+  },
+  {
+   "slug": "lakepark-at-tradition",
+   "name": "LakePark at Tradition",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "LakePark at Tradition",
+    "Lake Park at Tradition",
+    "LakePark"
+   ],
+   "contains": [
+    "lakepark at tradition",
+    "lake park at tradition"
+   ]
+  },
+  {
+   "slug": "del-webb-tradition",
+   "name": "Del Webb Tradition",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Del Webb Tradition",
+    "Del Webb at Tradition",
+    "Del Webb"
+   ],
+   "contains": [
+    "del webb"
+   ]
+  },
+  {
+   "slug": "telaro-at-tradition",
+   "name": "Telaro at Tradition",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Telaro at Tradition",
+    "Telaro"
+   ],
+   "contains": [
+    "telaro"
+   ]
+  },
+  {
+   "slug": "esplanade-at-tradition",
+   "name": "Esplanade at Tradition",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Esplanade at Tradition"
+   ],
+   "contains": [
+    "esplanade at tradition"
+   ]
+  },
+  {
+   "slug": "valencia-cay-at-riverland",
+   "name": "Valencia Cay at Riverland",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Valencia Cay at Riverland",
+    "Valencia Cay"
+   ],
+   "contains": [
+    "valencia cay"
+   ]
+  },
+  {
+   "slug": "valencia-grove-at-riverland",
+   "name": "Valencia Grove at Riverland",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Valencia Grove at Riverland",
+    "Valencia Grove"
+   ],
+   "contains": [
+    "valencia grove"
+   ]
+  },
+  {
+   "slug": "valencia-walk-at-riverland",
+   "name": "Valencia Walk at Riverland",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Valencia Walk at Riverland",
+    "Valencia Walk"
+   ],
+   "contains": [
+    "valencia walk"
+   ]
+  },
+  {
+   "slug": "valencia-parc-at-riverland",
+   "name": "Valencia Parc at Riverland",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Valencia Parc at Riverland",
+    "Valencia Parc"
+   ],
+   "contains": [
+    "valencia parc"
+   ]
+  },
+  {
+   "slug": "valencia-vista-at-riverland",
+   "name": "Valencia Vista at Riverland",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Valencia Vista at Riverland",
+    "Valencia Vista"
+   ],
+   "contains": [
+    "valencia vista"
+   ]
+  },
+  {
+   "slug": "savanna-club",
+   "name": "Savanna Club",
+   "city": "port-st-lucie",
+   "feedCities": [
+    "Port St. Lucie",
+    "Port Saint Lucie",
+    "Port St Lucie"
+   ],
+   "names": [
+    "Savanna Club",
+    "The Links at Savanna Club",
+    "The Preserve at Savanna Club",
+    "Eagle Retreat at Savanna Club",
+    "Fairways at Savanna Club"
+   ],
+   "contains": [
+    "savanna club"
+   ]
+  },
+  {
+   "slug": "the-colonnades",
+   "name": "The Colonnades",
+   "city": "fort-pierce",
+   "feedCities": [
+    "Fort Pierce",
+    "Hutchinson Island",
+    "Fort Pierce South"
+   ],
+   "names": [
+    "The Colonnades",
+    "Colonnades"
+   ],
+   "contains": [
+    "colonnades"
+   ],
+   "condo": true
+  },
+  {
+   "slug": "spanish-lakes-fort-pierce",
+   "name": "Spanish Lakes (Fort Pierce)",
+   "city": "fort-pierce",
+   "feedCities": [
+    "Fort Pierce",
+    "Hutchinson Island",
+    "Fort Pierce South"
+   ],
+   "names": [
+    "Spanish Lakes",
+    "Spanish Lakes Country Club",
+    "Spanish Lakes Country Club Village",
+    "Spanish Lakes Fairways"
+   ],
+   "contains": [
+    "spanish lakes"
+   ]
+  }
+ ]
+}

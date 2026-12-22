@@ -1,0 +1,24 @@
+{
+  "name": "Second Shore Realty",
+  "short_name": "Second Shore",
+  "description": "Homes for sale in 55+ communities, with a guide to each community.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#14505c",
+  "theme_color": "#14505c",
+  "icons": [
+    {
+      "src": "/assets/logo-small.png",
+      "sizes": "342x86",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-full.png",
+      "sizes": "500x332",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

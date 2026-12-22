@@ -1,0 +1,28 @@
+# Not active. A paid Render plan with a permanent disk, so client records
+# survive restarts. Check Render's current prices before using it.
+services:
+  - type: web
+    name: second-shore-55-idx
+    runtime: node
+    plan: starter
+    region: ohio
+    buildCommand: npm install --prefix client --include=dev && npm run build
+    startCommand: node server.js
+    healthCheckPath: /robots.txt
+    disk:
+      name: idx-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SITE_LIVE
+        value: "0"
+      - key: SITE_URL
+        value: https://www.secondshorerealty.example
+      - key: SPARK_ACCESS_TOKEN
+        sync: false
+      - key: SESSION_SECRET
+        sync: false

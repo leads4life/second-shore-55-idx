@@ -1,0 +1,22 @@
+{
+  "wellington": {
+    "buena-vida": {
+      "lat": 26.652646,
+      "lng": -80.192418,
+      "rangeMeters": 1310,
+      "source": "county-plat",
+      "method": "Area-weighted centroid of 1 plat polygon(s) from the Palm Beach County open-data Subdivisions layer. Plats: BUENA VIDA. Tax-roll parcels under those subdivision codes: 453 (codes 7342440705). Plat extent about 2078 x 401 m; range is 62% of the extent diagonal, clamped to 450-1400 m.",
+      "verified": true,
+      "checked": "2026-12-19"
+    },
+    "mayfair-at-wellington": {
+      "lat": 26.65048,
+      "lng": -80.238633,
+      "rangeMeters": 450,
+      "source": "county-plat",
+      "method": "Area-weighted centroid of 2 plat polygon(s) from the Palm Beach County open-data Subdivisions layer. Plats: MAYFAIR AT WELLINGTON; TRACT C MAYFAIR AT WELLINGTON REPL. Tax-roll parcels under those subdivision codes: 6 (codes 7341441042, 7341441522). Plat extent about 251 x 316 m; range is 62% of the extent diagonal, clamped to 450-1400 m. The Mayfair plat plus the contiguous Tract C replat to its south; either one alone covers only part of the site. The 112 condominium units sit under a separate tax-roll subdivision code with no plat geometry. The centroid falls on the interior lake between the two plats rather than on a street, which is fine as a camera target but worth knowing.",
+      "verified": true,
+      "checked": "2026-12-19"
+    }
+  }
+}

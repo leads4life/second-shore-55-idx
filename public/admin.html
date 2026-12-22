@@ -1,0 +1,1016 @@
+<!doctype html>
+<!-- AGENT AREA ONLY: this page renders no public header, hero search, Refine Search form, community directory, public footer, helper, listing overlay, or registration gate. CMS keeps its own 'View live page' links. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Area — Second Shore</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f5f8fb;color:#16283c}
+header{background:#0b2545;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:18px}
+button{cursor:pointer}
+.btn{background:#0b2545;color:#fff;border:0;padding:9px 16px;border-radius:8px;font-weight:700}
+.btn.red{background:#c8102e}
+.btn.ghost{background:#fff;color:#0b2545;border:1px solid #0b2545}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.card{background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:16px;margin-top:14px}
+label{display:block;font-size:13px;font-weight:700;color:#5b7186;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:9px;border:1px solid #d9e2ec;border-radius:8px;font-size:15px}
+textarea{font-family:ui-monospace,monospace;font-size:13px}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tab{padding:9px 16px;border-radius:999px;border:1px solid #0b2545;background:#fff;font-weight:700;cursor:pointer}
+.tab.on{background:#0b2545;color:#fff}
+.hot{display:inline-block;background:#ffe9ec;color:#c8102e;border:1px solid #c8102e;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.timeline{border-left:3px solid #d9e2ec;margin:10px 0 4px 6px;padding-left:14px}
+.timeline div{margin:5px 0;font-size:14px}
+.timeline .ts{color:#5b7186;font-size:12px}
+details summary{cursor:pointer;font-weight:700;color:#0b2545}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.maprow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #e2eaf2;border-radius:8px;margin-top:6px;background:#fff}
+.chip{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#e6f4ec;color:#1c6b3c;border:1px solid #1c6b3c}
+.chip.off{background:#f2f2f2;color:#666;border-color:#999}
+.sub2{margin-left:26px}
+.ubadge{display:inline-block;background:#c8102e;color:#fff;border-radius:999px;min-width:24px;text-align:center;padding:2px 8px;font-weight:800;font-size:13px;vertical-align:2px}
+.chatRow{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:14px;margin-top:10px;min-height:58px;font-size:16px;cursor:pointer}
+.chatRow .nm{font-weight:800;font-size:17px;color:#0b2545}
+.chatRow .pv{color:#5b7186;font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;border:1px solid #999;color:#555;background:#f2f2f2}
+.st.waiting{background:#fff4d6;border-color:#b8860b;color:#7a5b00}
+.st.open{background:#e6f4ec;border-color:#1c6b3c;color:#1c6b3c}
+#chatMsgs{display:flex;flex-direction:column;background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:12px;margin-top:12px;max-height:52vh;overflow-y:auto}
+.cmsg{max-width:88%;padding:10px 13px;border-radius:12px;margin:5px 0;line-height:1.4;font-size:16px}
+.cmsg.visitor{background:#eef3f8;align-self:flex-start}
+.cmsg.agent{background:#0b2545;color:#fff;align-self:flex-end}
+.cmsg.assistant{background:#fff4d6;border:1px solid #e3c878;align-self:flex-start}
+.cmsg.system{background:transparent;color:#5b7186;font-size:13px;font-style:italic;align-self:center;text-align:center}
+.cmsg .ct{font-size:11px;opacity:.65;display:block;margin-top:3px}
+.chatReplyBar{display:flex;gap:8px;margin-top:12px}
+.chatReplyBar input{flex:1;font-size:16px;padding:14px;width:auto}
+.chatReplyBar button{min-height:54px;padding:0 24px;font-size:16px}
+.bigBtn{min-height:54px;font-size:16px;width:100%;margin-top:10px;padding:12px}
+h1{color:#0b2545}
+.err{color:#c8102e;font-weight:700}
+.ok{color:#1c6b3c;font-weight:700}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>Second Shore — Agent Area</b><span><span id="signedInAs" style="color:#cfe0f2;margin-right:10px"></span><a href="/" style="color:#cfe0f2">View site</a> · <button class="btn ghost" id="logoutBtn" hidden>Log out</button></span></header>
+<div class="wrap">
+  <div id="loginBox" class="card" style="max-width:420px;margin:40px auto">
+    <h1 style="margin-top:0" id="loginTitle">Agent Log In</h1>
+    <p id="loginHint" style="font-size:13px;color:#5b7186;margin:0"></p>
+    <label>Username</label>
+    <input id="un" autocomplete="username">
+    <label>Password</label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <button class="btn red" id="loginBtn" style="width:100%;margin-top:16px">Log in</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+
+  <div id="agentBox" hidden>
+    <div class="tabs">
+      <button class="tab on" data-tab="crm">Leads CRM</button>
+      <button class="tab" data-tab="chat" id="chatTabBtn">Live Chat</button>
+      <button class="tab" data-tab="landing">Landing Pages</button>
+      <button class="tab" data-tab="openhouse">Open Houses</button>
+      <button class="tab" data-tab="config">Configuration</button>
+      <button class="tab" data-tab="cms">CMS</button>
+      <button class="tab" data-tab="future">Future Features</button>
+    </div>
+
+    <section id="tab-crm">
+      <h1>Leads CRM <span id="hotCount" class="hot" hidden></span> <span id="hotNewCount" class="hot" style="background:#c8102e;color:#fff" hidden></span></h1>
+      <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#16283c"><input type="checkbox" id="hotOnly" style="width:auto"> 🔥 Hot leads only</label>
+      <div class="card" style="margin-top:10px">
+        <strong>Export for CRM</strong>
+        <p style="font-size:13px;color:#5b7186;margin:6px 0 10px">Downloads every lead prepped for manual loading into the Leads4Life CRM (name, contact, source, hot flags, saved searches, chat transcripts, full timeline as notes). Exporting stamps the leads as exported — “New only” skips ones already exported. CSV is the same fields flattened, notes last.</p>
+        <a class="btn" href="/api/admin/export/crm.json" download>⬇ JSON — all leads</a>
+        <a class="btn" href="/api/admin/export/crm.json?new=1" download>⬇ JSON — new only</a>
+        <a class="btn ghost" href="/api/admin/export/crm.csv" download>⬇ CSV — all leads</a>
+        <a class="btn ghost" href="/api/admin/export/crm.csv?new=1" download>⬇ CSV — new only</a>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <strong>Best-Fit Leads — match a property to buyers already in the database</strong>
+        <p style="font-size:13px;color:#5b7186;margin:6px 0 10px">Type a property's city, price, beds and baths. The site ranks database leads by already-recorded intent (saved-search match, favorites in that city, hot-lead status) and shows why each one fits. Scores are a transparent ranking, not a guarantee — and never a reason to contact someone who has not consented to contact.</p>
+        <div class="grid2">
+          <div><label>City</label><input id="bfCity" placeholder="Wellington"></div>
+          <div><label>Price</label><input id="bfPrice" type="number" placeholder="500000"></div>
+          <div><label>Beds</label><input id="bfBeds" type="number" placeholder="3"></div>
+          <div><label>Baths</label><input id="bfBaths" type="number" placeholder="2"></div>
+        </div>
+        <button class="btn" id="bfBtn" type="button" style="margin-top:10px">Find best-fit leads</button>
+        <div id="bfOut" style="margin-top:10px"></div>
+      </div>
+      <div id="leadList"></div>
+    </section>
+
+    <section id="tab-chat" hidden>
+      <h1>Live Chat</h1>
+      <div id="chatListView">
+        <p style="color:#5b7186;font-size:14px;margin:6px 0 0">Tap a conversation to open it. New visitor messages appear automatically.</p>
+        <div id="chatList"></div>
+      </div>
+      <div id="chatThreadView" hidden>
+        <button class="btn ghost bigBtn" id="chatBack" style="width:auto;padding:12px 20px">← All conversations</button>
+        <h3 id="chatThreadTitle" style="margin:14px 0 0;color:#0b2545"></h3>
+        <div id="chatMsgs"></div>
+        <div class="chatReplyBar">
+          <input id="chatReplyText" placeholder="Type your reply…" autocomplete="off">
+          <button class="btn red" id="chatReplySend">Send</button>
+        </div>
+        <button class="btn ghost bigBtn" id="chatCloseBtn">Close chat</button>
+        <p class="ok" id="chatMsgNote"></p>
+      </div>
+    </section>
+
+    <section id="tab-landing" hidden>
+      <h1>Campaign Landing Pages</h1>
+      <p style="color:#5b7186;font-size:14px">One-link pages for an ad, a postcard QR code, or a social post. Each page shows homes matching its preset search and asks for an email up top. Visits and signups are tagged with the page's slug on the lead timeline.</p>
+      <div class="card">
+        <h3 style="margin-top:0">Create a landing page</h3>
+        <div class="grid2">
+          <div><label>Slug (URL: /lp/…)</label><input id="lpSlug" placeholder="55-plus-villas-boynton-beach"></div>
+          <div><label>Headline</label><input id="lpHeadline" placeholder="55+ Villas in Boynton Beach"></div>
+        </div>
+        <label>Subtext</label><input id="lpSubtext" placeholder="Hand-picked by Second Shore — new matches emailed free.">
+        <div class="grid2">
+          <div><label>City</label><input id="lpCity" placeholder="Wellington"></div>
+          <div><label>ZIP (instead of city)</label><input id="lpZip" maxlength="5"></div>
+          <div><label>Min beds</label><input id="lpBeds" type="number" min="0" max="10"></div>
+          <div><label>Max price</label><input id="lpMaxPrice" type="number" placeholder="600000"></div>
+        </div>
+        <label>Features (comma list: pool, waterfront, garage, no HOA, gated, new construction)</label><input id="lpFeatures" placeholder="pool">
+        <button class="btn red" id="lpCreate" style="margin-top:14px">Create landing page</button>
+        <p class="ok" id="lpMsg"></p>
+      </div>
+      <div id="lpList"></div>
+    </section>
+
+    <section id="tab-openhouse" hidden>
+      <h1>Open Houses</h1>
+      <p style="color:#5b7186;font-size:14px">Flag a listing and it gets an Open House banner on its card and detail page, with an RSVP form. (If the MLS feed itself carries open-house dates for a listing, the banner appears automatically too — flag it here when you also want the RSVP roster and reminders.)</p>
+      <div class="card">
+        <h3 style="margin-top:0">Flag an open house</h3>
+        <div class="grid2">
+          <div><label>MLS#</label><input id="ohMls" placeholder="B26088821"></div>
+          <div><label>Address (for reminders)</label><input id="ohAddr" placeholder="2032 Worthington Rd, Lake Worth"></div>
+          <div><label>Date</label><input id="ohDate" type="date"></div>
+          <div><label>Listing key (optional)</label><input id="ohKey"></div>
+          <div><label>Start</label><input id="ohStart" placeholder="11:00 AM"></div>
+          <div><label>End</label><input id="ohEnd" placeholder="2:00 PM"></div>
+        </div>
+        <button class="btn red" id="ohCreate" style="margin-top:14px">Flag open house</button>
+        <p class="ok" id="ohMsg"></p>
+      </div>
+      <div id="ohList"></div>
+    </section>
+
+    <section id="tab-config" hidden>
+      <h1>Configuration</h1>
+      <div class="card" id="onboardingCard"><h3 style="margin-top:0">🚀 Startup Onboarding</h3>
+        <p style="font-size:13px;color:#5b7186;margin-top:0">One place to finish setting the site up. Content drafted here stays a <strong>draft</strong> until you press <strong>Approve &amp; publish</strong> — onboarding never overwrites live content on its own.</p>
+        <div id="obChecklist"></div>
+        <h4 style="margin:16px 0 0;color:#0b2545">Your business answers</h4>
+        <div class="grid2">
+          <div><label>Business name</label><input id="obBusiness"></div>
+          <div><label>Owner / broker name</label><input id="obOwner"></div>
+          <div><label>Public phone</label><input id="obPhone"></div>
+          <div><label>Public email</label><input id="obEmail"></div>
+        </div>
+        <label>Anything else the site should know (service notes, specialties…)</label>
+        <textarea id="obNotes" rows="3" style="font-family:inherit;font-size:14px"></textarea>
+        <button class="btn" id="obAnswersSave" type="button" style="margin-top:10px">Save answers</button>
+        <span class="ok" id="obAnswersMsg"></span>
+        <h4 style="margin:18px 0 0;color:#0b2545">Private attachments</h4>
+        <p style="font-size:13px;color:#5b7186;margin:4px 0">Logos, headshots, license scans — stored privately on the server, never public.</p>
+        <input type="file" id="obFile" style="width:auto">
+        <button class="btn ghost" id="obUpload" type="button">Upload attachment</button>
+        <span class="ok" id="obFileMsg"></span>
+        <div id="obAttachments"></div>
+        <h4 style="margin:18px 0 0;color:#0b2545">Per-page content drafts</h4>
+        <div class="grid2">
+          <div><label>Page key</label><input id="obPageKey" placeholder="page:buying · city:wellington · sub:wellington:buena-vida · pill:55-plus-golf-communities"></div>
+          <div><label>Notes for the AI drafter (optional)</label><input id="obAiNotes" placeholder="Tone, facts to include…"></div>
+        </div>
+        <label>Draft content</label>
+        <textarea id="obDraftText" rows="8" style="font-family:inherit;font-size:14px"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn" id="obDraftSave" type="button">Save draft</button>
+          <button class="btn ghost" id="obDraftLoad" type="button">Load existing draft</button>
+          <button class="btn ghost" id="obDraftAi" type="button">✨ Draft with AI</button>
+          <button class="btn red" id="obDraftApprove" type="button">Approve &amp; publish</button>
+        </div>
+        <p class="ok" id="obDraftMsg"></p>
+        <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#16283c"><input type="checkbox" id="obComplete" style="width:auto"> Mark startup onboarding complete</label>
+      </div>
+      <div class="card" id="futureOnboardingCard"><h3 style="margin-top:0">🔮 Future-Agent Onboarding — for future spin-off agents (pre-built, dormant)</h3>
+        <p style="font-size:13px;color:#5b7186;margin-top:0">This is <strong>not</strong> the owner's onboarding — the owner's onboarding happens in chat. This questionnaire is a build brief for a <strong>future agent on a future, separate instance</strong>. Saving answers here does <strong>not</strong> change this site, does not touch branding, socials, pages, guides, or live content, and never overwrites anything on its own. When that future instance is spun up, Muse reads the masked profile (via MCP, <code>get_future_onboarding_profile</code>) and builds that agent's site from these answers, draft-first, one page at a time. Branding, brokerage name, phone, domain, and content live in Configuration/store/.env only — nothing here is hard-coded into code or templates.</p>
+        <h4 style="margin:16px 0 0;color:#0b2545">Step 1 — Who they are</h4>
+        <div class="grid2">
+          <div><label>Name</label><input id="foName"></div>
+          <div><label>Brokerage</label><input id="foBrokerage"></div>
+          <div><label>License</label><input id="foLicense"></div>
+          <div><label>Phone</label><input id="foPhone"></div>
+          <div><label>Public email</label><input id="foEmail"></div>
+          <div><label>Domain</label><input id="foDomain" placeholder="example.com"></div>
+        </div>
+        <h4 style="margin:18px 0 0;color:#0b2545">Step 2 — Market &amp; IDX</h4>
+        <div class="grid2">
+          <div><label>County served</label><input id="foCounty" placeholder="Palm Beach"></div>
+          <div><label>Cities served (comma-separated)</label><input id="foCities"></div>
+        </div>
+        <label>Future agent's IDX token (secret — masked, server-only)</label>
+        <input id="foIdxToken" type="password" placeholder="Saved only to the server .env as FUTURE_AGENT_SPARK_TOKEN — never shown, never stored in the site store">
+        <p style="font-size:12px;color:#5b7186;margin:4px 0 0" id="foIdxNote">No IDX token saved for this future profile yet.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn" id="foIdxSave" type="button">Save IDX token</button>
+          <button class="btn ghost" id="foIdxClear" type="button">Remove IDX token</button>
+        </div>
+        <h4 style="margin:18px 0 0;color:#0b2545">Step 3 — Branding</h4>
+        <div class="grid2">
+          <div><label>Primary color (hex, e.g. #0b2545)</label><input id="foPrimaryColor" placeholder="#0b2545"></div>
+          <div><label>Secondary color (hex)</label><input id="foSecondaryColor" placeholder="#c0392b"></div>
+          <div><label>Hero image choice</label><input id="foHeroChoice" placeholder="Starter pick, or upload in Branding"></div>
+          <div><label>Logo note</label><input id="foLogoNote" placeholder="Upload the logo in Branding on the new instance"></div>
+        </div>
+        <h4 style="margin:18px 0 0;color:#0b2545">Step 4 — Content wanted</h4>
+        <div class="grid2">
+          <div><label>Cities wanted (comma-separated)</label><input id="foCitiesWanted"></div>
+          <div><label>Subdivisions wanted (comma-separated)</label><input id="foSubdivisionsWanted"></div>
+          <div><label>Business categories (for a non-real-estate spin-off)</label><input id="foBusinessCategories"></div>
+          <div><label>Blog categories (comma-separated)</label><input id="foBlogCategories" placeholder="Buying, Selling, Renting, Landlords"></div>
+        </div>
+        <h4 style="margin:18px 0 0;color:#0b2545">Step 5 — Features on/off</h4>
+        <div id="foFeatures" style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px"></div>
+        <h4 style="margin:18px 0 0;color:#0b2545">Step 6 — Compliance</h4>
+        <label>IDX disclaimer text</label>
+        <textarea id="foDisclaimer" rows="3" style="font-family:inherit;font-size:14px"></textarea>
+        <div class="grid2">
+          <div><label>Facebook</label><input id="foSocFacebook"></div>
+          <div><label>Instagram</label><input id="foSocInstagram"></div>
+          <div><label>X (Twitter)</label><input id="foSocX"></div>
+          <div><label>YouTube</label><input id="foSocYoutube"></div>
+          <div><label>LinkedIn</label><input id="foSocLinkedin"></div>
+          <div><label>TikTok</label><input id="foSocTiktok"></div>
+          <div><label>Pinterest</label><input id="foSocPinterest"></div>
+          <div><label>Threads</label><input id="foSocThreads"></div>
+          <div><label>Google Business</label><input id="foSocGoogle"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">
+          <button class="btn" id="foSave" type="button">Save future-agent questionnaire</button>
+          <span class="ok" id="foMsg"></span>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#16283c;margin-top:12px"><input type="checkbox" id="foComplete" style="width:auto"> Mark future-agent profile complete (build brief ready — still does not change this site)</label>
+        <h4 style="margin:18px 0 0;color:#0b2545">Muse build brief (masked — no secrets, IDX token shown only as set/unset)</h4>
+        <pre id="foProfile" style="white-space:pre-wrap;font-size:12px;background:#f4f7f9;padding:10px;border-radius:6px;max-height:300px;overflow:auto">No future-agent profile saved yet.</pre>
+      </div>
+      <div class="card"><h3 style="margin-top:0">SMTP Outbound</h3>
+        <div class="grid2">
+          <div><label>SMTP host</label><input id="smtpHost"></div>
+          <div><label>Port</label><input id="smtpPort" type="number"></div>
+          <div><label>Encryption</label><select id="smtpEnc"><option value="ssl">SSL</option><option value="starttls">STARTTLS</option><option value="none">None</option></select></div>
+          <div><label>Username</label><input id="smtpUser"></div>
+          <div><label>Password</label><input id="smtpPass" type="password" placeholder=""><p id="smtpPassNote" style="font-size:12px;color:#5b7186;margin:4px 0 0"></p></div>
+          <div><label>From name</label><input id="smtpFromName"></div>
+          <div><label>From email</label><input id="smtpFromEmail"></div>
+          <div><label>Reply-To</label><input id="smtpReplyTo"></div>
+        </div>
+        <p style="font-size:13px;color:#5b7186">Saved-search alert emails are sent using this account (run <code>node alerts.js</code> or the installed daily timer). The password is stored on the server only and is never shown here.</p>
+        <button class="btn" id="smtpTestBtn" type="button">✉ Send test email</button>
+        <span id="smtpTestMsg" style="font-size:14px;margin-left:8px"></span>
+        <p style="font-size:13px;color:#5b7186">The test email goes to the <strong>Owner alert email</strong> below (save it first). The result shown is the mail server's real answer — nothing is faked.</p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Email &amp; alert defaults</h3>
+        <div class="grid2">
+          <div><label>Default alert frequency</label><select id="emailFreq"><option>Daily</option><option>Weekly</option><option>Off</option></select></div>
+          <div><label>Alert email footer</label><input id="emailFooter"></div>
+          <div><label>Owner alert email (hot-lead alerts)</label><input id="ownerAlertEmail" type="email" placeholder="owner@example.com"></div>
+          <div><label>SMS gateway email (optional)</label><input id="smsGatewayEmail" type="email" placeholder="5612140743@txt.carrier.example"></div>
+        </div>
+        <p style="font-size:13px;color:#5b7186">Hot-lead alerts email the owner address (max once per lead per 24 hours) whenever a lead turns hot or gains a new hot reason. The SMS gateway field is a carrier email-to-text address — when set, the same alert is also emailed to that gateway. For real texting (with delivery logged by channel), use the Twilio card below.</p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Site settings</h3>
+        <div class="grid2">
+          <div><label>Free property views before registration</label><input id="siteGate" type="number" min="0" max="20"></div>
+          <div><label>Chatbot</label><select id="siteChat"><option value="true">On</option><option value="false">Off</option></select></div>
+        </div>
+        <label>IDX disclaimer (footer)</label>
+        <textarea id="siteDisclaimer" rows="3" style="font-family:inherit;font-size:14px"></textarea>
+        <p style="font-size:13px;color:#5b7186">Leave blank to use the built-in default wording. Edit only if BeachesMLS/your broker gives you replacement text.</p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Social links</h3>
+        <p style="font-size:13px;color:#5b7186;margin-top:0">Shown as glyph buttons in the footer. The delivered site carries the real Facebook page plus clearly-fictional placeholder addresses for the rest — replace each with your real profile URL (or clear it to hide that glyph).</p>
+        <div class="grid2">
+          <div><label>Facebook</label><input id="socFacebook"></div>
+          <div><label>Instagram</label><input id="socInstagram"></div>
+          <div><label>X (Twitter)</label><input id="socX"></div>
+          <div><label>YouTube</label><input id="socYoutube"></div>
+          <div><label>LinkedIn</label><input id="socLinkedin"></div>
+          <div><label>TikTok</label><input id="socTiktok"></div>
+          <div><label>Pinterest</label><input id="socPinterest"></div>
+          <div><label>Threads</label><input id="socThreads"></div>
+          <div><label>Google Business</label><input id="socGoogle"></div>
+        </div>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Texting (Twilio)</h3>
+        <div class="grid2">
+          <div><label>Twilio texting</label><select id="twEnabled"><option value="false">Off</option><option value="true">On</option></select></div>
+          <div><label>Account SID</label><input id="twSid" placeholder="AC…"></div>
+          <div><label>Auth token</label><input id="twToken" type="password"><p id="twTokenNote" style="font-size:12px;color:#5b7186;margin:4px 0 0"></p></div>
+          <div><label>From number (your Twilio number)</label><input id="twFrom" placeholder="+15615550100"></div>
+          <div><label>Alert phone (hot-lead &amp; speed-to-lead texts)</label><input id="twAlert" placeholder="+15612140743"></div>
+        </div>
+        <p style="font-size:13px;color:#5b7186">When Twilio is on and fully configured, hot-lead alerts and speed-to-lead notices also go out as texts to the alert phone, and the lead timeline records the channel. If it's on but not fully configured, alerts honestly stay “pending” on the timeline. The token is stored on the server only and never shown here.</p>
+        <div class="grid2">
+          <div><label>Send a test text to</label><input id="twTestTo" placeholder="+1…"></div>
+          <div><label>&nbsp;</label><button class="btn" id="twTestBtn" type="button">💬 Send test text</button></div>
+        </div>
+        <p id="twTestMsg" style="font-size:14px"></p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Marina AI (Meta Model API)</h3>
+        <div class="grid2">
+          <div><label>AI decipher layer</label><select id="aiEnabled"><option value="false">Off</option><option value="true">On</option></select></div>
+          <div><label>Model</label><input id="aiModel" placeholder="(provider default)"></div>
+          <div><label>API key</label><input id="aiKey" type="password"><p id="aiKeyNote" style="font-size:12px;color:#5b7186;margin:4px 0 0"></p></div>
+          <div><label>API base URL</label><input id="aiBase" placeholder="https://api.meta.ai/v1"></div>
+        </div>
+        <p class="err" id="aiKeyReq" hidden>⚠ Secret key is required — Marina AI is switched on but no API key is saved. Paste the key above and save.</p>
+        <p style="font-size:13px;color:#5b7186">Rules stay in front: Marina tries her built-in understanding first. Only when a message can't be read does the AI step in — it returns search criteria only, the site's own builder makes the link, and every AI assist is logged on the lead timeline. The same layer powers the home-page AI search bar and the onboarding AI drafter. The key is stored on the server only and never shown here.</p>
+        <button class="btn" id="aiTestBtn" type="button">✨ Test AI connection</button>
+        <span id="aiTestMsg" style="font-size:14px;margin-left:8px"></span>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Branding &amp; images</h3>
+        <label>Navigation logo (fits the exact nav slot, top-left)</label>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <span style="background:#0b2545;border-radius:8px;padding:8px 12px;display:inline-flex"><img id="logoPreview" alt="Nav logo preview" style="max-height:52px;max-width:220px;object-fit:contain"></span>
+          <input type="file" id="logoFile" accept="image/*" style="width:auto">
+          <button class="btn ghost" id="logoReset" type="button">Reset to stock logo</button>
+        </div>
+        <p style="font-size:13px;color:#5b7186">Upload replaces the logo everywhere immediately. “Reset” restores the stock Second Shore chip.</p>
+        <label>Hero image (home page)</label>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <img id="heroPreview" alt="Hero preview" style="width:180px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #d9e2ec">
+          <input type="file" id="heroFile" accept="image/*" style="width:auto">
+          <button class="btn ghost" id="heroGallery" type="button">Use starter gallery image</button>
+          <button class="btn ghost" id="heroReset" type="button">Reset</button>
+        </div>
+        <p class="ok" id="brandMsg"></p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Sample listings mode</h3>
+        <div class="grid2">
+          <div><label>Serve feeds from the stored snapshot</label><select id="sampleMode"><option value="false">Off — live BeachesMLS feed</option><option value="true">On — sample snapshot</option></select></div>
+          <div><label>Snapshot</label><p id="sampleInfo" style="margin:6px 0;font-size:14px">—</p></div>
+        </div>
+        <p style="font-size:13px;color:#5b7186">For builds and audits, so verification never hammers the MLS feed. The delivered site ships OFF (live feed). “Refresh snapshot” makes ONE page-sized live pull (24 listings) and stores it.</p>
+        <button class="btn" id="sampleRefresh" type="button">↻ Refresh snapshot now</button>
+        <span id="sampleMsg" style="font-size:14px;margin-left:8px"></span>
+      </div>
+      <div class="card"><h3 style="margin-top:0">MCP Keys — for scheduled content write-ups</h3>
+        <p id="mcpStatus" style="font-size:14px;color:#16283c">Loading MCP key status…</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="mcpGenWrite" type="button">Generate write key</button>
+          <button class="btn" id="mcpGenRead" type="button">Generate read-only key</button>
+          <button class="btn ghost" id="mcpRevokeWrite" type="button">Revoke write key</button>
+          <button class="btn ghost" id="mcpRevokeRead" type="button">Revoke read-only key</button>
+        </div>
+        <div id="mcpKeyBox" hidden style="margin-top:12px">
+          <label>New key — copy it now, it will not be shown again</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="mcpKeyOut" readonly style="flex:1;min-width:260px"><button class="btn" id="mcpCopyBtn" type="button">Copy key</button></div>
+          <p style="font-size:13px;color:#c8102e">Save this key in your password manager before leaving this page. Only its hash is stored on the server — if you lose it, generate a new one; the old one keeps working until replaced or revoked.</p>
+        </div>
+        <p style="font-size:13px;color:#5b7186">Write key = read + content writes (cities, subdivisions, pages, campaigns, one page at a time, drafts by default). Read-only key = reads only. A key set in .env on the server still works alongside generated keys; Revoke only removes the generated key for that scope. Admin MCP tools (masked config, lead summary) stay gated — they need the write key AND MCP_ALLOW_ADMIN=1 on the server, which stays off unless the owner enables it. These keys are for MCP access only: they never change the back-end password and never send email or texts.</p>
+        <p id="mcpMsg" style="font-size:14px"></p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Back-end password</h3>
+        <div class="grid2">
+          <div><label>Current password</label><input id="cpCurrent" type="password" autocomplete="current-password"></div>
+          <div><label>New password (8+ characters)</label><input id="cpNew" type="password" autocomplete="new-password"></div>
+        </div>
+        <button class="btn" id="cpBtn" type="button" style="margin-top:12px">Change password</button>
+        <span id="cpMsg" style="font-size:14px;margin-left:8px"></span>
+      </div>
+      <button class="btn red" id="configSave" style="margin-top:16px">Save configuration</button>
+      <p class="ok" id="configMsg"></p>
+    </section>
+
+    <section id="tab-cms" hidden>
+      <h1>CMS — Page Map</h1>
+      <p id="mapCounts" style="font-weight:700;color:#0b2545"></p>
+      <h3>Main Pages</h3><div id="mapPages"></div>
+      <h3>Blog Posts</h3><p style="font-size:13px;color:#5b7186;margin-top:0">General information only — never listings, never a feed. Posts stay a draft until Published is set here (or via MCP, one post at a time). Categories live in the store, not in code, so this blog works for another agent or business with only config/store changes.</p><div><label>Blog categories (comma-separated)</label><input id="blogCatsInput" placeholder="Buying, Selling, Renting, Landlords, Financing, Moving, General"><button class="btn ghost" id="blogCatsSave" type="button">Save categories</button> <span id="blogCatsMsg" style="font-size:14px"></span></div><div id="mapBlog"></div><button class="btn" id="blogNew" type="button" style="margin-top:10px">New blog post</button>
+      <h3>Cities &amp; Subdivisions</h3><div id="mapCommunities"></div>
+      <h3>Popular Pill Pages</h3><div id="mapPills"></div>
+      <div class="card" id="editorCard" hidden>
+        <h3 id="editorTitle" style="margin-top:0">Edit</h3>
+        <div id="editorFields"></div>
+        <button class="btn red" id="editorSave" style="margin-top:14px">Save changes</button>
+        <p class="ok" id="editorMsg"></p>
+      </div>
+    </section>
+
+    <section id="tab-future" hidden>
+      <h1>Future Features — What Comes Next</h1>
+      <p style="color:#5b7186;font-size:14px">Display only. Everything below is <strong>DORMANT / NOT BUILT</strong> — opening this page builds, enables, and activates nothing. Each item shows what it is in its original form, why it is not built yet, what decision or dependency blocks it, and the ready prompt to say verbatim when you want it built ("go ahead and build that"). The full text lives in <code>docs/future-features.md</code> in the package, with the same data in <code>content/future-features.json</code>. This page works for any agent instance: brokerage-specific values live in Configuration / store / .env only, never hard-coded here.</p>
+      <p id="futureCount" style="font-weight:700;color:#0b2545"></p>
+      <div id="futureList"></div>
+    </section>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, opts) { const r = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {})); return { status: r.status, data: await r.json().catch(() => ({})) }; }
+let leads = [], cmsData = null, editing = null;
+
+let authMode = 'login';
+async function initAuth() {
+  const { data } = await api('/admin/api/auth-state');
+  if (data.signedIn) { showAgent(); return; }
+  if (data.setupRequired) {
+    authMode = 'setup';
+    $('#loginTitle').textContent = 'Set up your back-end login';
+    $('#loginHint').textContent = 'First run: create the owner username and password for this agent area. Only a salted PBKDF2 hash is stored on the server — never the password itself. You can change the password later in Configuration.';
+    $('#loginBtn').textContent = 'Create login & sign in';
+    $('#pw').autocomplete = 'new-password';
+  }
+}
+$('#loginBtn').addEventListener('click', async () => {
+  if (authMode === 'setup') {
+    const { status, data } = await api('/admin/setup', { method: 'POST', body: JSON.stringify({ username: $('#un').value, password: $('#pw').value }) });
+    if (status === 200) showAgent(); else $('#loginErr').textContent = (data && data.error) || 'Setup failed.';
+  } else {
+    const { status, data } = await api('/admin/login', { method: 'POST', body: JSON.stringify({ username: $('#un').value, password: $('#pw').value }) });
+    if (status === 200) showAgent(); else $('#loginErr').textContent = (data && data.error) || 'Wrong username or password — try again.';
+  }
+});
+$('#pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#loginBtn').click(); });
+$('#un').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#loginBtn').click(); });
+$('#logoutBtn').addEventListener('click', async () => { await api('/admin/logout', { method: 'POST' }); location.reload(); });
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === t));
+  for (const name of ['crm', 'chat', 'landing', 'openhouse', 'config', 'cms', 'future']) $('#tab-' + name).hidden = name !== t.dataset.tab;
+  if (t.dataset.tab === 'chat') refreshChats();
+  if (t.dataset.tab === 'landing') loadLanding();
+  if (t.dataset.tab === 'openhouse') loadOpenHouses();
+  if (t.dataset.tab === 'future') loadFutureFeatures();
+}));
+
+async function showAgent() {
+  const probe = await api('/admin/api/leads');
+  if (probe.status === 401) return;
+  $('#loginBox').hidden = true; $('#agentBox').hidden = false; $('#logoutBtn').hidden = false;
+  const st = await api('/admin/api/auth-state');
+  if (st.data && st.data.username) $('#signedInAs').textContent = 'Signed in as ' + st.data.username;
+  leads = probe.data.leads || [];
+  renderLeads(); loadConfig(); loadCms(); loadOnboarding(); loadFutureOnboarding(); refreshChats();
+  if (!chatTimer) chatTimer = setInterval(refreshChats, 5000);
+}
+function renderLeads() {
+  const hotOnly = $('#hotOnly').checked;
+  const hot = leads.filter((l) => l.hot);
+  $('#hotCount').hidden = !hot.length;
+  $('#hotCount').textContent = '🔥 ' + hot.length + ' hot lead' + (hot.length === 1 ? '' : 's');
+  const newHot = leads.filter((l) => l.hotNew);
+  $('#hotNewCount').hidden = !newHot.length;
+  $('#hotNewCount').textContent = '🔥 ' + newHot.length + ' NEW hot lead' + (newHot.length === 1 ? '' : 's');
+  const list = hotOnly ? hot : leads;
+  $('#leadList').innerHTML = list.length ? list.map((l) => `
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong style="font-size:18px">${esc(l.name || '(no name)')}</strong>${l.hot ? '<span class="hot">🔥 HOT</span>' : ''}${l.hotNew ? '<span class="hot" style="background:#c8102e;color:#fff">NEW</span>' : ''}${(l.tags || []).map((t) => '<span class="chip">' + esc(t) + '</span>').join('')}<span>${esc(l.method || '')}</span><span style="color:#5b7186">${esc((l.registeredAt || '').slice(0, 10))}</span>${l.hotNew ? '<button class="btn small ghost" data-seen="' + l.id + '">✓ Mark reviewed</button>' : ''}</div>
+      <div>${esc(l.email || '')}${l.phone ? ' · ' + esc(l.phone) : ''}</div>
+      ${l.qualification ? '<div style="font-size:14px">📋 Qualified: <strong>' + esc(l.qualification.intent || '—') + '</strong>' + (l.qualification.timeline ? ' · ' + esc(l.qualification.timeline) : '') + '</div>' : ''}
+      ${l.firstTouch ? '<div style="font-size:13px;color:#5b7186">First touch: ' + esc(l.firstTouch.status) + (l.firstTouch.at ? ' · ' + esc(l.firstTouch.at.slice(0, 16).replace('T', ' ')) : '') + '</div>' : ''}
+      ${l.hot ? '<div style="color:#c8102e;font-weight:600">' + l.hotReasons.map(esc).join(' · ') + '</div>' : ''}
+      ${(l.savedSearches || []).map((s) => `<div style="font-size:14px">🔔 Saved search: ${esc(s.criteria.city || s.criteria.zip || 'Anywhere')} — alerts ${s.unsubscribed ? '<strong style="color:#c8102e">UNSUBSCRIBED</strong>' : esc(s.frequency)}</div>`).join('')}
+      ${(l.chats || []).map((c) => `<details><summary>💬 Live chat — ${esc(c.status)} · ${esc((c.createdAt || '').slice(0, 16).replace('T', ' '))} (${(c.messages || []).length} messages)</summary>
+        <div class="timeline">${(c.messages || []).map((m) => `<div><span class="ts">${esc((m.at || '').slice(0, 16).replace('T', ' '))}</span> · <strong>${m.from === 'agent' ? 'Agent' : m.from === 'assistant' ? '🤖 Marina' : m.from === 'visitor' ? esc(c.name || 'Visitor') : 'System'}</strong>: ${esc(m.text)}</div>`).join('') || '<div>No messages.</div>'}</div>
+      </details>`).join('')}
+      ${(() => { const acts = l.activity || []; const cities = {}; const prices = []; const beds = {}; let fav = 0, hid = 0; const likes = [], dislikes = []; for (const a of acts) { const d = a.detail || {}; if (d.city) cities[d.city] = (cities[d.city] || 0) + 1; if (d.price) prices.push(d.price); if (d.beds) beds[d.beds] = (beds[d.beds] || 0) + 1; if (a.type === 'guide_view') cities[(d.city || '') + ' guide'] = (cities[(d.city || '') + ' guide'] || 0) + 1; } const reacts = l.reactions || {}; for (const [k, r] of Object.entries(reacts)) { if (r.fav) { fav++; likes.push(k); } if (r.hide) { hid++; dislikes.push(k); } } const topCity = Object.entries(cities).sort((a, b) => b[1] - a[1])[0]; const priceTxt = prices.length ? '$' + Math.min(...prices).toLocaleString() + ' – $' + Math.max(...prices).toLocaleString() : '—'; const bedTxt = Object.entries(beds).sort((a, b) => b[1] - a[1])[0]; return `<div style="font-size:14px;margin-top:8px"><strong>Needs Pulse</strong> (computed fresh from this visitor's own activity, agent-only): top area ${topCity ? esc(topCity[0]) + ' (' + topCity[1] + ' views)' : '—'} · viewed price range ${priceTxt} · beds ${bedTxt ? bedTxt[0] + '+' : '—'} · favorites ${fav} · hidden ${hid}</div><div style="font-size:13px;color:#5b7186">Likes (listing key only — live MLS details fetched when opened): ${likes.length ? likes.map(esc).join(', ') : 'none'} · Dislikes (listing key only): ${dislikes.length ? dislikes.map(esc).join(', ') : 'none'}</div><div style="font-size:13px;color:#5b7186">Visitor Path: searches, guide views, listings viewed, similar-home clicks, saved searches, inquiries and chat requests, in timestamp order — see Activity timeline below.</div>`; })()}
+      <details><summary>Activity timeline (${(l.activity || []).length})</summary>
+        <div class="timeline">${(l.activity || []).map((a) => `<div><span class="ts">${esc(a.ts.slice(0, 16).replace('T', ' '))}</span> · <strong>${esc(a.type)}</strong> ${esc(describe(a))}</div>`).join('') || '<div>No activity yet.</div>'}</div>
+      </details>
+    </div>`).join('') : '<div class="card">No leads yet.</div>';
+}
+function describe(a) {
+  const d = a.detail || {};
+  if (a.type === 'view' || a.type === 'reaction' || a.type === 'similar') return d.address || '';
+  if (a.type === 'guide_view') return '📖 Guide viewed: ' + (d.city || '') + (d.subdivision ? ' / ' + d.subdivision : '');
+  if (a.type === 'search') return [d.city || d.zip, d.minPrice ? '$' + d.minPrice + '+' : '', d.beds ? d.beds + '+ bd' : ''].filter(Boolean).join(' · ');
+  if (a.type === 'chat') return (d.branch || '') + ' ' + JSON.stringify(d.answers || {});
+  if (a.type === 'live_chat') return d.action === 'started' ? 'Live chat started' : (d.action || '');
+  if (a.type === 'chat_assistant') return 'Marina served: ' + (d.label || d.intent || '') + (d.url ? ' → ' + d.url : '') + (d.inThread ? ' (in live chat)' : '');
+  if (a.type === 'ai_assist') return '✨ AI decipher (' + (d.via || '') + '): ' + JSON.stringify(d.criteria || {});
+  if (a.type === 'assistant_request') return '🙋 Agent-do-it request: ' + (d.label || d.kind || '') + (d.url ? ' → ' + d.url : '');
+  if (a.type === 'qualified') return 'Qualified: ' + (d.intent || '—') + (d.timeline ? ' · ' + d.timeline : '');
+  if (a.type === 'home_value') return '🏠 Home value request: ' + (d.address || '') + (d.low ? ' — estimate $' + Number(d.low).toLocaleString() + '–$' + Number(d.high).toLocaleString() + ' (' + (d.compCount || '?') + ' comps)' : '');
+  if (a.type === 'mortgage_calc') return '💰 Mortgage estimate on ' + (d.address || '') + ': ' + (d.monthly ? '$' + Number(d.monthly).toLocaleString() + '/mo' : '') + ' (' + (d.downPercent ?? '?') + '% down, ' + (d.rate ?? '?') + '%, ' + (d.termYears ?? '?') + 'yr)';
+  if (a.type === 'hot_lead') return '🔥 Hot lead ' + (d.state || '') + ' — alert ' + (d.alert || '') + (d.channels && d.channels.length ? ' via ' + d.channels.join(' + ') : '') + ': ' + (d.reasons || []).join(' · ');
+  if (a.type === 'first_touch') return '✉ First touch ' + (d.status || '') + (d.city ? ' (' + d.city + ')' : '') + (d.sms && d.sms !== 'off' ? ' · owner SMS ' + d.sms : '') + (d.note ? ' — ' + d.note : '');
+  if (a.type === 'welcome_email') return '✉ Welcome email ' + (d.status || '') + (d.sms && d.sms !== 'off' ? ' · owner SMS ' + d.sms : '') + (d.note ? ' — ' + d.note : '');
+  if (a.type === 'landing') return '📄 Landing page signup: /lp/' + (d.slug || '');
+  if (a.type === 'landing_visit') return '📄 Landing page visit: /lp/' + (d.slug || '');
+  if (a.type === 'shared_list') return d.action === 'created' ? '🔗 Created a shared list (' + (d.count || 0) + ' homes)' : '🔗 Came from a shared list';
+  if (a.type === 'open_house') return '🏠 Open house ' + (d.action || '') + ': ' + (d.address || d.mls || '') + (d.date ? ' · ' + d.date : '');
+  return '';
+}
+$('#hotOnly').addEventListener('change', renderLeads);
+$('#bfBtn').addEventListener('click', async () => {
+  const out = $('#bfOut');
+  out.textContent = 'Searching…';
+  const q = new URLSearchParams({ city: $('#bfCity').value.trim(), price: $('#bfPrice').value.trim(), beds: $('#bfBeds').value.trim(), baths: $('#bfBaths').value.trim() });
+  const { status, data } = await api('/admin/api/best-fit?' + q.toString());
+  if (status !== 200 || !data.matches) { out.textContent = 'Could not run Best-Fit — sign in again and retry.'; return; }
+  if (!data.matches.length) { out.textContent = 'No database leads match that property yet.'; return; }
+  out.innerHTML = data.matches.map((m) => `<div style="border-top:1px solid #e6edf3;padding:8px 0"><strong>${m.name || '(no name)'} — fit ${m.score}</strong> · ${m.email || ''} ${m.phone || ''}${m.hot ? ' 🔥' : ''}<div style="font-size:13px;color:#5b7186">${m.reasons.join(' · ')}</div></div>`).join('');
+});
+$('#leadList').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-seen]');
+  if (!b) return;
+  const { status } = await api('/admin/api/leads/' + encodeURIComponent(b.dataset.seen) + '/seen', { method: 'POST', body: '{}' });
+  if (status === 200) { const l = leads.find((x) => x.id === b.dataset.seen); if (l) l.hotNew = false; renderLeads(); }
+});
+
+/* ---------------- live chat console (mobile-first, light) ---------------- */
+let chatOpenId = null, chatRendered = 0, chatTimer = null;
+function agoText(c) { const m = c.ageMinutes || 0; return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : Math.floor(m / 60) + 'h ago'; }
+function msgHtml(m, visitorName) {
+  const who = m.from === 'agent' ? 'You' : m.from === 'assistant' ? '🤖 Marina' : m.from === 'visitor' ? (visitorName || 'Visitor') : '';
+  return `<div class="cmsg ${m.from}">${who ? '<strong>' + esc(who) + ':</strong> ' : ''}${esc(m.text)}<span class="ct">${esc((m.at || '').slice(11, 16))}</span></div>`;
+}
+async function refreshChats() {
+  const { status, data } = await api('/api/admin/chats');
+  if (status !== 200) return;
+  const chats = data.chats || [];
+  const unreadTotal = chats.filter((c) => c.status !== 'closed').reduce((n, c) => n + (c.agentUnread || 0), 0);
+  $('#chatTabBtn').innerHTML = 'Live Chat' + (unreadTotal ? ' <span class="ubadge">' + unreadTotal + '</span>' : '');
+  if (chatOpenId) {
+    const t = await api('/api/admin/chats/' + encodeURIComponent(chatOpenId));
+    if (t.status === 200) renderChatThread(t.data.chat, false);
+    return;
+  }
+  $('#chatList').innerHTML = chats.length ? chats.map((c) => `
+    <button class="chatRow" data-open-chat="${c.id}">
+      <span class="nm">${esc(c.name || 'Website visitor')}</span> <span class="st ${c.status}">${c.status}</span>${c.agentUnread ? ' <span class="ubadge">' + c.agentUnread + ' new</span>' : ''}
+      <div class="pv">${esc(c.phone || '')} · ${agoText(c)} · ${c.messageCount} msg</div>
+      <div class="pv">${c.lastMessage ? esc((c.lastMessage.from === 'agent' ? 'You: ' : c.lastMessage.from === 'visitor' ? 'Visitor: ' : '') + c.lastMessage.text) : ''}</div>
+    </button>`).join('') : '<div class="card">No live chats yet. When a visitor picks “Chat with an agent now”, the conversation appears here.</div>';
+  document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', () => openChat(b.dataset.openChat)));
+}
+async function openChat(id) {
+  chatOpenId = id; chatRendered = 0;
+  const { status, data } = await api('/api/admin/chats/' + encodeURIComponent(id));
+  if (status !== 200) { chatOpenId = null; return; }
+  $('#chatListView').hidden = true; $('#chatThreadView').hidden = false;
+  renderChatThread(data.chat, true);
+  refreshChatsBadgeOnly();
+}
+function renderChatThread(chat, force) {
+  if (!chat) return;
+  $('#chatThreadTitle').textContent = (chat.name || 'Website visitor') + (chat.phone ? ' · ' + chat.phone : '') + ' — ' + chat.status;
+  const box = $('#chatMsgs');
+  if (force || chatRendered === 0) { box.innerHTML = chat.messages.map((m) => msgHtml(m, chat.name)).join(''); chatRendered = chat.messages.length; }
+  else if (chat.messages.length > chatRendered) { box.insertAdjacentHTML('beforeend', chat.messages.slice(chatRendered).map((m) => msgHtml(m, chat.name)).join('')); chatRendered = chat.messages.length; }
+  box.scrollTop = box.scrollHeight;
+  const closed = chat.status === 'closed';
+  $('#chatReplyText').disabled = closed; $('#chatReplySend').disabled = closed; $('#chatCloseBtn').disabled = closed;
+  if (closed) $('#chatMsgNote').textContent = 'This chat is closed.';
+}
+async function refreshChatsBadgeOnly() { const { status, data } = await api('/api/admin/chats'); if (status !== 200) return; const n = (data.chats || []).filter((c) => c.status !== 'closed').reduce((s, c) => s + (c.agentUnread || 0), 0); $('#chatTabBtn').innerHTML = 'Live Chat' + (n ? ' <span class="ubadge">' + n + '</span>' : ''); }
+$('#chatBack').addEventListener('click', () => { chatOpenId = null; $('#chatThreadView').hidden = true; $('#chatListView').hidden = false; $('#chatMsgNote').textContent = ''; refreshChats(); });
+async function sendChatReply() {
+  const text = $('#chatReplyText').value.trim();
+  if (!text || !chatOpenId) return;
+  const { status } = await api('/api/admin/chats/' + encodeURIComponent(chatOpenId) + '/reply', { method: 'POST', body: JSON.stringify({ text }) });
+  if (status === 200) { $('#chatReplyText').value = ''; const t = await api('/api/admin/chats/' + encodeURIComponent(chatOpenId)); if (t.status === 200) renderChatThread(t.data.chat, false); }
+  else $('#chatMsgNote').textContent = 'Reply failed — the chat may be closed.';
+}
+$('#chatReplySend').addEventListener('click', sendChatReply);
+$('#chatReplyText').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChatReply(); });
+$('#chatCloseBtn').addEventListener('click', async () => {
+  if (!chatOpenId) return;
+  const { status } = await api('/api/admin/chats/' + encodeURIComponent(chatOpenId) + '/close', { method: 'POST', body: '{}' });
+  if (status === 200) { $('#chatMsgNote').textContent = 'Chat closed.'; const t = await api('/api/admin/chats/' + encodeURIComponent(chatOpenId)); if (t.status === 200) renderChatThread(t.data.chat, false); refreshLeadsQuiet(); }
+});
+async function refreshLeadsQuiet() { const r = await api('/admin/api/leads'); if (r.status === 200) { leads = r.data.leads || []; renderLeads(); } }
+
+let cfgCache = null;
+async function loadConfig() {
+  const { data } = await api('/admin/api/config');
+  cfgCache = data;
+  const c = data.config || {};
+  const s = c.smtp || {};
+  $('#smtpHost').value = s.host || ''; $('#smtpPort').value = s.port || 587; $('#smtpEnc').value = s.encryption || 'starttls';
+  $('#smtpUser').value = s.username || ''; $('#smtpFromName').value = s.fromName || ''; $('#smtpFromEmail').value = s.fromEmail || ''; $('#smtpReplyTo').value = s.replyTo || '';
+  $('#smtpPassNote').textContent = data.smtpPasswordSet ? 'A password is stored — leave blank to keep it.' : 'No password stored yet.';
+  $('#emailFreq').value = (c.email || {}).defaultFrequency || 'Daily'; $('#emailFooter').value = (c.email || {}).footer || '';
+  $('#ownerAlertEmail').value = (c.email || {}).ownerAlertEmail || ''; $('#smsGatewayEmail').value = (c.email || {}).smsGatewayEmail || '';
+  $('#siteGate').value = (c.site || {}).gateViews ?? 2; $('#siteChat').value = String((c.site || {}).chatbot !== false);
+  $('#siteDisclaimer').value = (c.site || {}).idxDisclaimer || '';
+  const soc = c.social || {};
+  for (const k of ['facebook', 'instagram', 'x', 'youtube', 'linkedin', 'tiktok', 'pinterest', 'threads', 'google']) { const el = $('#soc' + k[0].toUpperCase() + k.slice(1)); if (el) el.value = soc[k] || ''; }
+  const tw = c.twilio || {};
+  $('#twEnabled').value = String(!!tw.enabled); $('#twSid').value = tw.accountSid || ''; $('#twFrom').value = tw.fromNumber || ''; $('#twAlert').value = tw.alertPhone || '';
+  $('#twTokenNote').textContent = data.twilioTokenSet ? 'A token is stored — leave blank to keep it.' : 'No token stored yet.';
+  const ai = c.ai || {};
+  $('#aiEnabled').value = String(!!ai.enabled); $('#aiModel').value = ai.model || ''; $('#aiBase').value = ai.baseUrl || '';
+  $('#aiKeyNote').textContent = data.aiKeySet ? 'A key is stored — leave blank to keep it.' : 'No API key stored yet.';
+  $('#aiKeyReq').hidden = !data.aiKeyRequired;
+  const br = c.branding || {};
+  $('#logoPreview').src = br.navLogo || '/assets/logo-small.png';
+  $('#heroPreview').src = (br.images || {}).hero || '/assets/palm-beach-elegance.webp';
+  $('#sampleMode').value = String(!!(c.site || {}).sampleMode);
+  const smp = data.sample || {};
+  $('#sampleInfo').textContent = smp.snapshotAt ? smp.snapshotCount + ' listings · captured ' + String(smp.snapshotAt).slice(0, 16).replace('T', ' ') : 'No snapshot captured yet.';
+  loadMcpStatus();
+}
+/* ---------------- MCP Keys (Configuration) ---------------- */
+async function loadMcpStatus() {
+  const { status, data } = await api('/admin/api/mcp/status');
+  if (status !== 200) { $('#mcpStatus').textContent = 'MCP key status unavailable.'; return; }
+  $('#mcpStatus').innerHTML =
+    'Write key: <strong>' + (data.writeSet ? 'set' : 'not set') + '</strong>' +
+    (data.storedWriteSet ? ' (generated here)' : data.envWriteSet ? ' (from .env)' : '') +
+    ' · Read-only key: <strong>' + (data.readSet ? 'set' : 'not set') + '</strong>' +
+    (data.storedReadSet ? ' (generated here)' : data.envReadSet ? ' (from .env)' : '') +
+    ' · Admin MCP tools: <strong>' + (data.adminAllowed ? 'allowed with write key' : 'gated off') + '</strong>';
+}
+async function mcpGen(scope) {
+  const msg = $('#mcpMsg');
+  msg.textContent = 'Generating…'; msg.className = '';
+  const { status, data } = await api('/admin/api/mcp/generate', { method: 'POST', body: JSON.stringify({ scope }) });
+  if (status !== 200 || !data.key) { msg.textContent = '✗ ' + ((data && data.error) || 'Generate failed'); msg.className = 'err'; return; }
+  $('#mcpKeyOut').value = data.key;
+  $('#mcpKeyBox').hidden = false;
+  msg.textContent = '✓ New ' + scope + ' key generated — copy it now, it will not be shown again.'; msg.className = 'ok';
+  loadMcpStatus();
+}
+async function mcpRevoke(scope) {
+  const msg = $('#mcpMsg');
+  const { status, data } = await api('/admin/api/mcp/revoke', { method: 'POST', body: JSON.stringify({ scope }) });
+  if (status !== 200) { msg.textContent = '✗ ' + ((data && data.error) || 'Revoke failed'); msg.className = 'err'; return; }
+  $('#mcpKeyBox').hidden = true; $('#mcpKeyOut').value = '';
+  msg.textContent = '✓ Generated ' + scope + ' key revoked.' + (data.envStillSet ? ' An .env key for this scope still works.' : ''); msg.className = 'ok';
+  loadMcpStatus();
+}
+$('#mcpGenWrite').addEventListener('click', () => mcpGen('write'));
+$('#mcpGenRead').addEventListener('click', () => mcpGen('read'));
+$('#mcpRevokeWrite').addEventListener('click', () => mcpRevoke('write'));
+$('#mcpRevokeRead').addEventListener('click', () => mcpRevoke('read'));
+$('#mcpCopyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#mcpKeyOut').value); $('#mcpMsg').textContent = '✓ Key copied.'; $('#mcpMsg').className = 'ok'; }
+  catch { $('#mcpKeyOut').select(); $('#mcpMsg').textContent = 'Select the key above and copy it.'; $('#mcpMsg').className = ''; }
+});
+$('#configSave').addEventListener('click', async () => {
+  const social = {};
+  for (const k of ['facebook', 'instagram', 'x', 'youtube', 'linkedin', 'tiktok', 'pinterest', 'threads', 'google']) { const el = $('#soc' + k[0].toUpperCase() + k.slice(1)); if (el) social[k] = el.value.trim(); }
+  const body = {
+    smtp: { host: $('#smtpHost').value, port: Number($('#smtpPort').value) || 587, encryption: $('#smtpEnc').value, username: $('#smtpUser').value, password: $('#smtpPass').value, fromName: $('#smtpFromName').value, fromEmail: $('#smtpFromEmail').value, replyTo: $('#smtpReplyTo').value },
+    email: { defaultFrequency: $('#emailFreq').value, footer: $('#emailFooter').value, ownerAlertEmail: $('#ownerAlertEmail').value, smsGatewayEmail: $('#smsGatewayEmail').value },
+    site: { gateViews: Number($('#siteGate').value) || 0, chatbot: $('#siteChat').value === 'true', idxDisclaimer: $('#siteDisclaimer').value, sampleMode: $('#sampleMode').value === 'true' },
+    social,
+    twilio: { enabled: $('#twEnabled').value === 'true', accountSid: $('#twSid').value.trim(), authToken: $('#twToken').value, fromNumber: $('#twFrom').value.trim(), alertPhone: $('#twAlert').value.trim() },
+    ai: { enabled: $('#aiEnabled').value === 'true', apiKey: $('#aiKey').value, model: $('#aiModel').value.trim(), baseUrl: $('#aiBase').value.trim() }
+  };
+  const { status } = await api('/admin/api/config', { method: 'POST', body: JSON.stringify(body) });
+  $('#configMsg').textContent = status === 200 ? 'Saved.' : 'Save failed.';
+  if (status === 200) { $('#smtpPass').value = ''; $('#twToken').value = ''; $('#aiKey').value = ''; loadConfig(); }
+});
+$('#smtpTestBtn').addEventListener('click', async () => {
+  const msg = $('#smtpTestMsg');
+  msg.textContent = 'Sending…'; msg.className = '';
+  const { status, data } = await api('/admin/api/config/test-email', { method: 'POST', body: '{}' });
+  if (status === 200 && data.ok) { msg.textContent = '✓ Sent to ' + data.sentTo + ' — check that inbox.'; msg.className = 'ok'; }
+  else { msg.textContent = '✗ ' + (data.error || 'Send failed'); msg.className = 'err'; }
+});
+$('#twTestBtn').addEventListener('click', async () => {
+  const msg = $('#twTestMsg');
+  msg.textContent = 'Sending…'; msg.className = '';
+  const { status, data } = await api('/admin/api/config/test-text', { method: 'POST', body: JSON.stringify({ to: $('#twTestTo').value.trim() }) });
+  if (status === 200 && data.ok) { msg.textContent = '✓ Test text sent to ' + data.sentTo + '.'; msg.className = 'ok'; }
+  else { msg.textContent = '✗ ' + (data.error || 'Send failed — save the Twilio settings first.'); msg.className = 'err'; }
+});
+$('#aiTestBtn').addEventListener('click', async () => {
+  const msg = $('#aiTestMsg');
+  msg.textContent = 'Testing…'; msg.className = '';
+  const { status, data } = await api('/admin/api/config/test-ai', { method: 'POST', body: '{}' });
+  if (status === 200 && data.ok) { msg.textContent = '✓ Connected (' + (data.model || 'model') + '): “' + (data.reply || '') + '”'; msg.className = 'ok'; }
+  else { msg.textContent = '✗ ' + (data.error || 'Test failed — save the AI settings first.'); msg.className = 'err'; }
+});
+$('#sampleRefresh').addEventListener('click', async () => {
+  const msg = $('#sampleMsg');
+  msg.textContent = 'Capturing one page from the live feed…'; msg.className = '';
+  const { status, data } = await api('/admin/api/sample/refresh', { method: 'POST', body: '{}' });
+  if (status === 200 && data.ok) { msg.textContent = '✓ Snapshot saved: ' + data.count + ' listings.'; msg.className = 'ok'; loadConfig(); }
+  else { msg.textContent = '✗ ' + (data.error || 'Refresh failed'); msg.className = 'err'; }
+});
+$('#cpBtn').addEventListener('click', async () => {
+  const msg = $('#cpMsg');
+  const { status, data } = await api('/admin/api/change-password', { method: 'POST', body: JSON.stringify({ currentPassword: $('#cpCurrent').value, newPassword: $('#cpNew').value }) });
+  if (status === 200 && data.ok) { msg.textContent = '✓ Password changed.'; msg.className = 'ok'; $('#cpCurrent').value = ''; $('#cpNew').value = ''; }
+  else { msg.textContent = '✗ ' + (data.error || 'Change failed'); msg.className = 'err'; }
+});
+function readFileAsDataUrl(input) {
+  return new Promise((resolve, reject) => {
+    const f = input.files && input.files[0];
+    if (!f) return reject(new Error('Choose a file first.'));
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error('Could not read that file.'));
+    r.readAsDataURL(f);
+  });
+}
+async function uploadBranding(input, kind, slot) {
+  const dataUrl = await readFileAsDataUrl(input);
+  const { status, data } = await api('/admin/api/branding/upload', { method: 'POST', body: JSON.stringify({ kind, slot, dataUrl }) });
+  if (status !== 200 || !data.ok) throw new Error((data && data.error) || 'Upload failed');
+  return data.url;
+}
+$('#logoFile').addEventListener('change', async () => {
+  try { const url = await uploadBranding($('#logoFile'), 'logo', ''); $('#logoPreview').src = url; $('#brandMsg').textContent = '✓ Nav logo updated — live on the site now.'; }
+  catch (e) { $('#brandMsg').textContent = '✗ ' + e.message; }
+});
+$('#logoReset').addEventListener('click', async () => {
+  await api('/admin/api/branding/reset', { method: 'POST', body: JSON.stringify({ target: 'logo' }) });
+  $('#logoPreview').src = '/assets/logo-small.png'; $('#brandMsg').textContent = '✓ Nav logo reset to the stock chip.';
+});
+$('#heroFile').addEventListener('change', async () => {
+  try { const url = await uploadBranding($('#heroFile'), 'image', 'hero'); $('#heroPreview').src = url; $('#brandMsg').textContent = '✓ Hero image updated.'; }
+  catch (e) { $('#brandMsg').textContent = '✗ ' + e.message; }
+});
+$('#heroGallery').addEventListener('click', async () => {
+  const { status } = await api('/admin/api/branding/set', { method: 'POST', body: JSON.stringify({ images: { hero: '/assets/palm-beach-elegance.webp' } }) });
+  if (status === 200) { $('#heroPreview').src = '/assets/palm-beach-elegance.webp'; $('#brandMsg').textContent = '✓ Hero set to the starter gallery image.'; }
+});
+$('#heroReset').addEventListener('click', async () => {
+  await api('/admin/api/branding/reset', { method: 'POST', body: JSON.stringify({ target: 'hero' }) });
+  $('#heroPreview').src = '/assets/palm-beach-elegance.webp'; $('#brandMsg').textContent = '✓ Hero image reset.';
+});
+
+/* ---------------- Future-Agent Onboarding (pre-built, dormant) ---------------- */
+/* Separate from Startup Onboarding above. Saving here never changes this
+   site: it only builds a masked build brief for a future, separate
+   instance. The IDX token field is password-masked and is never echoed
+   back by any endpoint — the server reports only set/unset. */
+const FO_FEATURES = [['portal', 'Visitor portal'], ['chat', 'Live Chat / Marina'], ['savedSearchAlerts', 'Saved-search alerts'], ['twilioTexts', 'Twilio texts'], ['sellerFunnel', 'Seller funnel'], ['landingPages', 'Landing pages'], ['openHouses', 'Open houses'], ['blog', 'Blog area'], ['marketReports', 'Market reports'], ['mcpWrites', 'MCP content writes']];
+const foListVal = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
+async function loadFutureOnboarding() {
+  const box = $('#foFeatures');
+  if (box && !box.children.length) box.innerHTML = FO_FEATURES.map(([k, label]) => `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-fofeat="${k}" style="width:auto"> ${label}</label>`).join('');
+  const { status, data } = await api('/admin/api/future-onboarding');
+  if (status !== 200) return;
+  const q = (data.futureOnboarding && data.futureOnboarding.questionnaire) || {};
+  const set = (id, v) => { const el = $(id); if (el) el.value = v || ''; };
+  set('#foName', q.name); set('#foBrokerage', q.brokerage); set('#foLicense', q.license); set('#foPhone', q.phone); set('#foEmail', q.email); set('#foDomain', q.domain);
+  set('#foCounty', q.county); set('#foCities', (q.cities || []).join(', '));
+  set('#foPrimaryColor', q.primaryColor); set('#foSecondaryColor', q.secondaryColor); set('#foHeroChoice', q.heroChoice); set('#foLogoNote', q.logoNote);
+  set('#foCitiesWanted', (q.citiesWanted || []).join(', ')); set('#foSubdivisionsWanted', (q.subdivisionsWanted || []).join(', '));
+  set('#foBusinessCategories', (q.businessCategories || []).join(', ')); set('#foBlogCategories', (q.blogCategories || []).join(', '));
+  document.querySelectorAll('[data-fofeat]').forEach((cb) => { cb.checked = !!(q.features && q.features[cb.dataset.fofeat]); });
+  set('#foDisclaimer', q.idxDisclaimer);
+  const soc = q.socials || {};
+  for (const k of ['facebook', 'instagram', 'x', 'youtube', 'linkedin', 'tiktok', 'pinterest', 'threads', 'google']) set('#foSoc' + k.charAt(0).toUpperCase() + k.slice(1), soc[k]);
+  $('#foComplete').checked = !!(data.futureOnboarding && data.futureOnboarding.profileComplete);
+  $('#foIdxNote').textContent = (data.futureOnboarding && data.futureOnboarding.idxTokenSet) ? 'IDX token is saved (server .env only) — it is never shown here.' : 'No IDX token saved for this future profile yet.';
+  $('#foProfile').textContent = data.profile ? JSON.stringify(data.profile, null, 2) : 'No future-agent profile saved yet.';
+}
+function foQuestionnaire() {
+  const feats = {};
+  document.querySelectorAll('[data-fofeat]').forEach((cb) => { feats[cb.dataset.fofeat] = cb.checked; });
+  const soc = {};
+  for (const k of ['facebook', 'instagram', 'x', 'youtube', 'linkedin', 'tiktok', 'pinterest', 'threads', 'google']) soc[k] = $('#foSoc' + k.charAt(0).toUpperCase() + k.slice(1)).value;
+  return { name: $('#foName').value, brokerage: $('#foBrokerage').value, license: $('#foLicense').value, phone: $('#foPhone').value, email: $('#foEmail').value, domain: $('#foDomain').value, county: $('#foCounty').value, cities: foListVal($('#foCities').value), primaryColor: $('#foPrimaryColor').value, secondaryColor: $('#foSecondaryColor').value, heroChoice: $('#foHeroChoice').value, logoNote: $('#foLogoNote').value, citiesWanted: foListVal($('#foCitiesWanted').value), subdivisionsWanted: foListVal($('#foSubdivisionsWanted').value), businessCategories: foListVal($('#foBusinessCategories').value), blogCategories: foListVal($('#foBlogCategories').value), features: feats, idxDisclaimer: $('#foDisclaimer').value, socials: soc };
+}
+$('#foSave').addEventListener('click', async () => {
+  const { status } = await api('/admin/api/future-onboarding/questionnaire', { method: 'POST', body: JSON.stringify({ questionnaire: foQuestionnaire() }) });
+  $('#foMsg').textContent = status === 200 ? 'Saved — this does not change this site.' : 'Save failed.';
+  if (status === 200) loadFutureOnboarding();
+});
+$('#foComplete').addEventListener('change', async () => {
+  await api('/admin/api/future-onboarding/complete', { method: 'POST', body: JSON.stringify({ complete: $('#foComplete').checked }) });
+  loadFutureOnboarding();
+});
+$('#foIdxSave').addEventListener('click', async () => {
+  const token = $('#foIdxToken').value;
+  if (!token) { $('#foIdxNote').textContent = 'Enter an IDX token first, or use Remove to clear the saved one.'; return; }
+  const { status, data } = await api('/admin/api/future-onboarding/idx-token', { method: 'POST', body: JSON.stringify({ token }) });
+  $('#foIdxToken').value = '';
+  $('#foIdxNote').textContent = status === 200 ? 'IDX token saved to the server .env only (never shown again).' : '✗ ' + ((data && data.error) || 'Save failed');
+  if (status === 200) loadFutureOnboarding();
+});
+$('#foIdxClear').addEventListener('click', async () => {
+  const { status } = await api('/admin/api/future-onboarding/idx-token', { method: 'POST', body: JSON.stringify({ token: '' }) });
+  $('#foIdxNote').textContent = status === 200 ? 'IDX token removed.' : 'Remove failed.';
+  if (status === 200) loadFutureOnboarding();
+});
+
+/* ---------------- Future Features (dormant roadmap, display only) ---------------- */
+async function loadFutureFeatures() {
+  const { status, data } = await api('/admin/api/future-features');
+  if (status !== 200) { $('#futureList').innerHTML = '<p class="err">Could not load the future-features list.</p>'; return; }
+  const items = data.futureFeatures || [];
+  $('#futureCount').textContent = items.length + ' dormant items — none built, none enabled, none activated.';
+  let lastGroup = '';
+  $('#futureList').innerHTML = items.map((it) => {
+    const head = it.group !== lastGroup ? (lastGroup = it.group, '<h3 style="color:#0b2545;margin-top:22px">' + esc(it.group) + '</h3>') : '';
+    return head + '<div class="card"><h3 style="margin-top:0">' + esc(it.title) + ' <span class="st" style="background:#fff4d6;border-color:#b8860b;color:#7a5b00">DORMANT / NOT BUILT</span></h3>'
+      + '<p style="font-size:14px"><strong>Why not built yet:</strong> ' + esc(it.why) + '</p>'
+      + '<p style="font-size:14px"><strong>Blocked by — what you must provide or decide:</strong> ' + esc(it.blocker) + '</p>'
+      + '<label>Ready prompt — say this verbatim to build it</label><textarea readonly rows="4" style="font-family:inherit;font-size:13px">' + esc(it.prompt) + '</textarea></div>';
+  }).join('');
+}
+
+/* ---------------- Startup Onboarding ---------------- */
+let obState = null;
+async function loadOnboarding() {
+  const { status, data } = await api('/admin/api/onboarding');
+  if (status !== 200) return;
+  obState = data;
+  const ob = data.onboarding || {};
+  $('#obChecklist').innerHTML = (data.checklist || []).map((i) => `<div style="margin:4px 0;font-size:15px">${i.done ? '✅' : '⬜'} ${esc(i.label)}</div>`).join('');
+  const a = ob.answers || {};
+  $('#obBusiness').value = a.businessName || ''; $('#obOwner').value = a.ownerName || ''; $('#obPhone').value = a.phone || ''; $('#obEmail').value = a.email || ''; $('#obNotes').value = a.notes || '';
+  $('#obComplete').checked = !!ob.setupComplete;
+  $('#obAttachments').innerHTML = (ob.attachments || []).length ? ob.attachments.map((x) => `<div class="maprow"><span>📎 ${esc(x.name)} <span style="color:#5b7186">(${(x.size / 1024).toFixed(1)} KB)</span></span><span><a class="btn ghost" href="/admin/api/onboarding/attachment/${x.id}">Download</a> <button class="btn ghost" data-obdel="${x.id}">Remove</button></span></div>`).join('') : '<p style="font-size:13px;color:#5b7186">No attachments yet.</p>';
+  document.querySelectorAll('[data-obdel]').forEach((b) => b.addEventListener('click', async () => { await api('/admin/api/onboarding/attachment/' + encodeURIComponent(b.dataset.obdel), { method: 'DELETE' }); loadOnboarding(); }));
+}
+$('#obAnswersSave').addEventListener('click', async () => {
+  const answers = { businessName: $('#obBusiness').value, ownerName: $('#obOwner').value, phone: $('#obPhone').value, email: $('#obEmail').value, notes: $('#obNotes').value };
+  const { status } = await api('/admin/api/onboarding/answers', { method: 'POST', body: JSON.stringify({ answers }) });
+  $('#obAnswersMsg').textContent = status === 200 ? 'Saved.' : 'Save failed.';
+  if (status === 200) loadOnboarding();
+});
+$('#obComplete').addEventListener('change', async () => {
+  await api('/admin/api/onboarding/complete', { method: 'POST', body: JSON.stringify({ complete: $('#obComplete').checked }) });
+});
+$('#obUpload').addEventListener('click', async () => {
+  try {
+    const f = $('#obFile').files && $('#obFile').files[0];
+    if (!f) { $('#obFileMsg').textContent = 'Choose a file first.'; return; }
+    const dataUrl = await readFileAsDataUrl($('#obFile'));
+    const { status, data } = await api('/admin/api/onboarding/attachment', { method: 'POST', body: JSON.stringify({ name: f.name, dataUrl }) });
+    $('#obFileMsg').textContent = status === 200 ? 'Uploaded.' : '✗ ' + ((data && data.error) || 'Upload failed');
+    if (status === 200) loadOnboarding();
+  } catch (e) { $('#obFileMsg').textContent = '✗ ' + e.message; }
+});
+$('#obDraftSave').addEventListener('click', async () => {
+  const pageKey = $('#obPageKey').value.trim();
+  if (!pageKey) { $('#obDraftMsg').textContent = 'Enter a page key first.'; return; }
+  const { status } = await api('/admin/api/onboarding/draft', { method: 'POST', body: JSON.stringify({ pageKey, content: $('#obDraftText').value }) });
+  $('#obDraftMsg').textContent = status === 200 ? 'Draft saved (not published).' : 'Save failed.';
+});
+$('#obDraftLoad').addEventListener('click', () => {
+  const pageKey = $('#obPageKey').value.trim();
+  const d = obState && obState.onboarding && obState.onboarding.drafts ? obState.onboarding.drafts[pageKey] : null;
+  $('#obDraftText').value = d ? d.content : '';
+  $('#obDraftMsg').textContent = d ? 'Loaded draft (' + d.status + ').' : 'No draft saved for that page key yet.';
+});
+$('#obDraftAi').addEventListener('click', async () => {
+  const pageKey = $('#obPageKey').value.trim();
+  if (!pageKey) { $('#obDraftMsg').textContent = 'Enter a page key first.'; return; }
+  $('#obDraftMsg').textContent = 'Drafting with AI…';
+  const { status, data } = await api('/admin/api/onboarding/draft/ai', { method: 'POST', body: JSON.stringify({ pageKey, notes: $('#obAiNotes').value }) });
+  if (status === 200 && data.ok) { $('#obDraftText').value = data.draft.content; $('#obDraftMsg').textContent = 'AI draft ready below — review it, then Approve & publish when it looks right.'; loadOnboarding(); }
+  else $('#obDraftMsg').textContent = '✗ ' + ((data && data.error) || 'AI drafting failed');
+});
+$('#obDraftApprove').addEventListener('click', async () => {
+  const pageKey = $('#obPageKey').value.trim();
+  // Save what's in the box first, so Approve publishes the reviewed text.
+  await api('/admin/api/onboarding/draft', { method: 'POST', body: JSON.stringify({ pageKey, content: $('#obDraftText').value }) });
+  const { status, data } = await api('/admin/api/onboarding/draft/approve', { method: 'POST', body: JSON.stringify({ pageKey }) });
+  $('#obDraftMsg').textContent = status === 200 && data.ok ? '✓ Published — live on the site now.' : '✗ ' + ((data && data.error) || 'Publish failed');
+  if (status === 200) { loadOnboarding(); loadCms(); }
+});
+
+/* ---------------- landing pages ---------------- */
+async function loadLanding() {
+  const { status, data } = await api('/api/admin/landing-pages');
+  if (status !== 200) return;
+  $('#lpList').innerHTML = (data.landingPages || []).length ? data.landingPages.map((lp) => `
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong>${esc(lp.headline || lp.slug)}</strong><span class="chip">/lp/${esc(lp.slug)}</span><span style="color:#5b7186">${lp.visits || 0} visits · ${lp.signups || 0} signups</span><button class="btn small ghost" data-lpdel="${lp.id}">Delete</button></div>
+      <div style="font-size:14px;margin-top:4px">${esc(lp.subtext || '')}</div>
+      <div style="font-size:13px;color:#5b7186">Preset: ${esc([lp.criteria.city || lp.criteria.zip, lp.criteria.beds ? lp.criteria.beds + '+ bd' : '', lp.criteria.maxPrice ? 'up to $' + Number(lp.criteria.maxPrice).toLocaleString() : '', lp.criteria.features].filter(Boolean).join(' · ') || 'all homes')}</div>
+      <div style="font-size:13px">Public link: <code>${esc(location.origin + '/lp/' + lp.slug)}</code></div>
+    </div>`).join('') : '<div class="card">No landing pages yet — create your first above.</div>';
+  document.querySelectorAll('[data-lpdel]').forEach((b) => b.addEventListener('click', async () => { await api('/api/admin/landing-pages/' + encodeURIComponent(b.dataset.lpdel), { method: 'DELETE' }); loadLanding(); }));
+}
+$('#lpCreate').addEventListener('click', async () => {
+  const body = { slug: $('#lpSlug').value, headline: $('#lpHeadline').value, subtext: $('#lpSubtext').value, criteria: { city: $('#lpCity').value, zip: $('#lpZip').value, beds: $('#lpBeds').value, maxPrice: $('#lpMaxPrice').value, features: $('#lpFeatures').value } };
+  const { status, data } = await api('/api/admin/landing-pages', { method: 'POST', body: JSON.stringify(body) });
+  $('#lpMsg').textContent = status === 200 ? 'Created — live at /lp/' + data.landingPage.slug : (data.error || 'Create failed');
+  if (status === 200) loadLanding();
+});
+
+/* ---------------- open houses ---------------- */
+async function loadOpenHouses() {
+  const { status, data } = await api('/api/admin/open-houses');
+  if (status !== 200) return;
+  $('#ohList').innerHTML = (data.openHouses || []).length ? data.openHouses.map((o) => `
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong>🏠 ${esc(o.address || 'MLS# ' + o.mls)}</strong><span class="chip">${esc(o.date)}${o.start ? ' · ' + esc(o.start) : ''}${o.end ? '–' + esc(o.end) : ''}</span><span style="color:#5b7186">MLS# ${esc(o.mls)} · roster: ${o.rosterCount || 0}</span><button class="btn small ghost" data-ohdel="${o.id}">Remove flag</button></div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" data-ohroster="${o.id}">View reminder roster</button><button class="btn small red" data-ohremind="${o.id}">✉ Send day-before reminders</button><span id="ohRes-${o.id}" style="font-size:14px"></span></div>
+      <div id="ohRoster-${o.id}"></div>
+    </div>`).join('') : '<div class="card">No open houses flagged yet.</div>';
+  document.querySelectorAll('[data-ohdel]').forEach((b) => b.addEventListener('click', async () => { await api('/api/admin/open-houses/' + encodeURIComponent(b.dataset.ohdel), { method: 'DELETE' }); loadOpenHouses(); }));
+  document.querySelectorAll('[data-ohroster]').forEach((b) => b.addEventListener('click', async () => {
+    const { data: d } = await api('/api/admin/open-houses/' + encodeURIComponent(b.dataset.ohroster) + '/roster');
+    const box = $('#ohRoster-' + b.dataset.ohroster);
+    box.innerHTML = '<div class="timeline">' + ((d.roster || []).length ? d.roster.map((r) => `<div><strong>${esc(r.name || '(no name)')}</strong> — ${esc(r.email || 'no email')} ${r.phone ? '· ' + esc(r.phone) : ''} · via ${r.sources.join(' + ')}${r.reminded ? ' · <span class="ok">reminded ✓</span>' : ''}</div>`).join('') : '<div>Nobody on the roster yet — RSVPs and favorites land here.</div>') + '</div>';
+  }));
+  document.querySelectorAll('[data-ohremind]').forEach((b) => b.addEventListener('click', async () => {
+    const res = $('#ohRes-' + b.dataset.ohremind);
+    res.textContent = 'Sending…';
+    const { data: d } = await api('/api/admin/open-houses/' + encodeURIComponent(b.dataset.ohremind) + '/remind', { method: 'POST', body: '{}' });
+    res.textContent = d.error ? '✗ ' + d.error : `Sent ${d.sent} reminder(s)` + (d.failed ? `, ${d.failed} failed` : '') + (d.skipped ? `, ${d.skipped} skipped (no email)` : '');
+    res.className = d.error ? 'err' : 'ok';
+  }));
+}
+$('#ohCreate').addEventListener('click', async () => {
+  const body = { mls: $('#ohMls').value, address: $('#ohAddr').value, date: $('#ohDate').value, key: $('#ohKey').value, start: $('#ohStart').value, end: $('#ohEnd').value };
+  const { status, data } = await api('/api/admin/open-houses', { method: 'POST', body: JSON.stringify(body) });
+  $('#ohMsg').textContent = status === 200 ? 'Flagged — the banner is live on that listing.' : (data.error || 'Save failed');
+  if (status === 200) loadOpenHouses();
+});
+
+function faqToText(faq) { return (faq || []).map((f) => 'Q: ' + f.q + '\nA: ' + f.a).join('\n\n'); }
+function textToFaq(t) { const out = []; for (const block of String(t || '').split(/\n\s*\n/)) { const m = block.match(/Q:\s*([\s\S]*?)\nA:\s*([\s\S]*)/); if (m) out.push({ q: m[1].trim(), a: m[2].trim() }); } return out; }
+async function loadCms() {
+  const { data } = await api('/admin/api/pages');
+  cmsData = data;
+  const pages = data.pages || {}; const comms = data.communities || []; const pills = data.pillPages || [];
+  const blogPosts = data.blogPosts || []; const blogCats = data.blogCategories || [];
+  const subCount = comms.reduce((n, c) => n + (c.subdivisions || []).length, 0);
+  $('#mapCounts').textContent = `${Object.keys(pages).length} main pages · ${comms.length} cities · ${subCount} subdivisions · ${pills.length} pill pages · ${blogPosts.length} blog posts`;
+  $('#blogCatsInput').value = blogCats.join(', ');
+  $('#mapBlog').innerHTML = blogPosts.length ? blogPosts.map((p, i) => `<div class="maprow"><span>${esc(p.title || p.slug)} <span class="subNote">(${esc(p.category || '')} · ${esc(p.date || '')})</span></span><span><span class="chip ${p.published === false ? 'off' : ''}">${p.published === false ? 'Draft' : 'Published'}</span> <a class="btn ghost" href="/#/blog/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">View live page ↗</a> <button class="btn ghost" data-edit-blog="${i}">Edit</button></span></div>`).join('') : '<div class="maprow"><span>No blog posts yet — articles are written later, on the owner\'s say-so, via MCP or here.</span></div>';
+  document.querySelectorAll('[data-edit-blog]').forEach((b) => b.addEventListener('click', () => editBlog(Number(b.dataset.editBlog))));
+  const live = (href) => ` <a class="btn ghost" href="${href}" target="_blank" rel="noopener">View live page ↗</a>`;
+  const pageHref = (k) => k === 'home' ? '/#/' : '/#/page/' + k;
+  $('#mapPages').innerHTML = Object.entries(pages).map(([k, p]) => `<div class="maprow"><span>${esc(p.title || k)}</span><span><span class="chip">Published</span>${live(pageHref(k))} <button class="btn ghost" data-edit-page="${k}">Edit</button></span></div>`).join('');
+  $('#mapCommunities').innerHTML = comms.map((c, ci) => `
+    <div class="maprow"><span><strong>${esc(c.name)}</strong></span><span><span class="chip ${c.published === false ? 'off' : ''}">${c.published === false ? 'Unpublished' : 'Published'}</span>${live('/#/community/' + c.slug)} <button class="btn ghost" data-edit-city="${ci}">Edit</button></span></div>
+    ${(c.subdivisions || []).map((s, si) => `<div class="maprow sub2"><span>${esc(s.name)}</span><span><span class="chip ${s.published === false ? 'off' : ''}">${s.published === false ? 'Unpublished' : 'Published'}</span> <span class="chip" style="background:${s.full ? '#e6f4ec' : '#f2f2f2'};color:${s.full ? '#1c6b3c' : '#666'};border-color:${s.full ? '#1c6b3c' : '#999'}">${s.full ? 'Full guide' : 'Placeholder'}</span>${live('/#/community/' + c.slug + '/' + s.slug)} <button class="btn ghost" data-edit-sub="${ci}:${si}">Edit</button></span></div>`).join('')}`).join('');
+  $('#mapPills').innerHTML = pills.length ? pills.map((pg, pi) => `<div class="maprow"><span>${esc(pg.title || pg.slug)}</span><span><span class="chip ${pg.published === false ? 'off' : ''}">${pg.published === false ? 'Unpublished' : 'Published'}</span>${live('/#/pill/' + pg.slug)} <button class="btn ghost" data-edit-pill="${pi}">Edit</button></span></div>`).join('') : '<div class="maprow"><span>No pill pages.</span></div>';
+  document.querySelectorAll('[data-edit-page]').forEach((b) => b.addEventListener('click', () => editPage(b.dataset.editPage)));
+  document.querySelectorAll('[data-edit-city]').forEach((b) => b.addEventListener('click', () => editCity(Number(b.dataset.editCity))));
+  document.querySelectorAll('[data-edit-sub]').forEach((b) => b.addEventListener('click', () => { const [ci, si] = b.dataset.editSub.split(':').map(Number); editSub(ci, si); }));
+  document.querySelectorAll('[data-edit-pill]').forEach((b) => b.addEventListener('click', () => editPill(Number(b.dataset.editPill))));
+}
+function openEditor(title, fieldsHtml, onSave) {
+  $('#editorCard').hidden = false; $('#editorTitle').textContent = title; $('#editorFields').innerHTML = fieldsHtml; $('#editorMsg').textContent = '';
+  editing = onSave; $('#editorCard').scrollIntoView({ behavior: 'smooth' });
+}
+function editPage(keyName) {
+  const p = cmsData.pages[keyName] || {};
+  if (keyName === 'home') {
+    openEditor('Edit — Home hero', `<label>Hero headline</label><input id="ef1" value="${esc(p.heroHeadline || '')}"><label>Hero sub-headline</label><textarea id="ef2" rows="3">${esc(p.heroSub || '')}</textarea>`, () => { p.heroHeadline = $('#ef1').value; p.heroSub = $('#ef2').value; });
+  } else {
+    openEditor('Edit — ' + (p.title || keyName), `<label>Title</label><input id="ef1" value="${esc(p.title || '')}"><label>Body (HTML)</label><textarea id="ef2" rows="16">${esc(p.bodyHtml || '')}</textarea>`, () => { p.title = $('#ef1').value; p.bodyHtml = $('#ef2').value; });
+  }
+}
+function editCity(ci) {
+  const c = cmsData.communities[ci];
+  openEditor('Edit city — ' + c.name, `<label>Published</label><select id="efPub"><option value="true" ${c.published !== false ? 'selected' : ''}>Published</option><option value="false" ${c.published === false ? 'selected' : ''}>Unpublished</option></select><label>Intro — short, shown at the top above the listings (plain text, blank line = new paragraph)</label><textarea id="ef1" rows="6">${esc(c.intro || '')}</textarea><label>Overview — the full compiled guide below the listings</label><textarea id="ef3" rows="12">${esc(c.overview || '')}</textarea><label>FAQ (format: Q: … / A: … blocks separated by blank lines)</label><textarea id="ef2" rows="10">${esc(faqToText(c.faq))}</textarea>`, () => { c.published = $('#efPub').value === 'true'; c.intro = $('#ef1').value; c.overview = $('#ef3').value; c.faq = textToFaq($('#ef2').value); });
+}
+function editSub(ci, si) {
+  const s = cmsData.communities[ci].subdivisions[si];
+  openEditor('Edit subdivision — ' + s.name, `<label>Published</label><select id="efPub"><option value="true" ${s.published !== false ? 'selected' : ''}>Published</option><option value="false" ${s.published === false ? 'selected' : ''}>Unpublished</option></select><label>Intro</label><textarea id="ef1" rows="8">${esc(s.intro || '')}</textarea><label>Overview (full-guide subdivisions)</label><textarea id="ef3" rows="10">${esc(s.overview || '')}</textarea><label>Official HOA / community website URL (only where one exists)</label><input id="efHoa" value="${esc(s.hoaUrl || '')}"><label>FAQ (Q:/A: blocks)</label><textarea id="ef2" rows="10">${esc(faqToText(s.faq))}</textarea>`, () => { s.published = $('#efPub').value === 'true'; s.intro = $('#ef1').value; s.overview = $('#ef3').value; s.hoaUrl = $('#efHoa').value.trim(); s.faq = textToFaq($('#ef2').value); });
+}
+function blogCatOptions(selected) { const cats = cmsData.blogCategories || []; return cats.map((c) => `<option ${c === selected ? 'selected' : ''}>${esc(c)}</option>`).join(''); }
+function editBlog(bi) {
+  const p = (cmsData.blogPosts || [])[bi];
+  if (!p) return;
+  openEditor('Edit blog post — ' + (p.title || p.slug), `<label>Published</label><select id="efPub"><option value="true" ${p.published !== false ? 'selected' : ''}>Published</option><option value="false" ${p.published === false ? 'selected' : ''}>Draft</option></select><label>Title</label><input id="ef1" value="${esc(p.title || '')}"><label>Slug (URL — letters, numbers, hyphens)</label><input id="efSlug" value="${esc(p.slug || '')}"><label>Category</label><select id="efCat">${blogCatOptions(p.category)}</select><label>Date (YYYY-MM-DD)</label><input id="efDate" value="${esc(p.date || '')}"><label>Body (plain text, blank line = new paragraph — general information only, never a listing)</label><textarea id="ef2" rows="14">${esc(p.body || '')}</textarea>`, () => { p.published = $('#efPub').value === 'true'; p.title = $('#ef1').value; const sl = $('#efSlug').value.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); if (sl) p.slug = sl; p.category = $('#efCat').value; p.date = $('#efDate').value.trim(); p.body = $('#ef2').value; });
+}
+function newBlog() {
+  const posts = cmsData.blogPosts || (cmsData.blogPosts = []);
+  const post = { id: 'blog-' + Date.now(), slug: 'new-post-' + Date.now(), title: 'New blog post', category: (cmsData.blogCategories || [])[0] || 'General', date: new Date().toISOString().slice(0, 10), body: '', published: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+  posts.push(post);
+  editBlog(posts.length - 1);
+}
+function editPill(pi) {
+  const pg = (cmsData.pillPages || [])[pi];
+  if (!pg) return;
+  openEditor('Edit pill page — ' + (pg.title || pg.slug), `<label>Published</label><select id="efPub"><option value="true" ${pg.published !== false ? 'selected' : ''}>Published</option><option value="false" ${pg.published === false ? 'selected' : ''}>Unpublished</option></select><label>Title</label><input id="ef1" value="${esc(pg.title || '')}"><label>Pill label (home page)</label><input id="efLabel" value="${esc(pg.label || '')}"><label>Intro</label><textarea id="ef2" rows="6">${esc(pg.intro || '')}</textarea><label>Overview</label><textarea id="ef3" rows="10">${esc(pg.overview || '')}</textarea><label>FAQ (Q:/A: blocks)</label><textarea id="ef4" rows="8">${esc(faqToText(pg.faq))}</textarea>`, () => { pg.published = $('#efPub').value === 'true'; pg.title = $('#ef1').value; pg.label = $('#efLabel').value; pg.intro = $('#ef2').value; pg.overview = $('#ef3').value; pg.faq = textToFaq($('#ef4').value); });
+}
+$('#editorSave').addEventListener('click', async () => {
+  if (editing) editing();
+  const { status } = await api('/admin/api/pages', { method: 'POST', body: JSON.stringify({ pages: cmsData.pages, communities: cmsData.communities, pillPages: cmsData.pillPages, blogPosts: cmsData.blogPosts, blogCategories: cmsData.blogCategories }) });
+  $('#editorMsg').textContent = status === 200 ? 'Saved — live on the site now.' : 'Save failed.';
+  if (status === 200) loadCms();
+});
+$('#blogNew').addEventListener('click', () => newBlog());
+$('#blogCatsSave').addEventListener('click', async () => {
+  const cats = $('#blogCatsInput').value.split(',').map((x) => x.trim()).filter(Boolean);
+  if (!cats.length) { $('#blogCatsMsg').textContent = 'Enter at least one category.'; return; }
+  cmsData.blogCategories = cats;
+  const { status } = await api('/admin/api/pages', { method: 'POST', body: JSON.stringify({ blogCategories: cats }) });
+  $('#blogCatsMsg').textContent = status === 200 ? 'Categories saved.' : 'Save failed.';
+  if (status === 200) loadCms();
+});
+initAuth();
+</script>
+</body>
+</html>

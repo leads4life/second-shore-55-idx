@@ -1,0 +1,10 @@
+# Client records, sessions and secrets never belong in git.
+.env
+.env.*
+!.env.example
+data/*
+!data/.gitkeep
+node_modules/
+# Built by `npm run build` in client/; Render builds its own.
+public/assets/*.js
+public/assets/*.css

@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "note": "Display only. Every item is DORMANT / NOT BUILT. Mirrors docs/future-features.md. No secrets in this file.",
+  "items": [
+    {
+      "id": "ff-01",
+      "title": "SMS phone verification",
+      "group": "Decisions needed — the owner must decide before building",
+      "status": "DORMANT",
+      "why": "Adding it would change the owner's chosen 2-view registration gate and registration UX. It is a decision, not a gap in information — the behavior is well documented in the research.",
+      "blocker": "Add verification-lite on top of the 2-view gate, or keep the gate as-is? If added: which step it appears at, and whether unverified visitors keep the 3-photo limit.",
+      "prompt": "Go ahead and build SMS phone verification: a 4-digit SMS code verifies a visitor's phone number, unverified visitors see only the first 3 listing photos with the rest blurred, verification is skippable with locked content and re-prompted on login. Add it on top of the existing 2-view registration gate [or: replace the 2-view gate with verification — owner to state which], using Twilio for the code, with a clear unverified state and no fake verification. Verify with a signed-out and a signed-in test before reporting it done."
+    },
+    {
+      "id": "ff-02",
+      "title": "Multi-step drip builder",
+      "group": "Decisions needed — the owner must decide before building",
+      "status": "DORMANT",
+      "why": "The drip primitives already exist (welcome email, first-touch, hot-lead alerts, saved-search alerts, open-house reminders, seller monthly nurture), but a builder needs owner-approved template texts. Outbound-send boundary: nothing is sent in the owner's name without the owner's explicit approval of the exact text (hot-lead emails excepted).",
+      "blocker": "Which sequences to build, and the exact approved text of every step in each sequence.",
+      "prompt": "Go ahead and build the multi-step drip builder: an agent-editable builder for multi-step email/text sequences, using only the template texts I approve exactly as written, with the existing drip primitives (welcome, first-touch, hot alerts, saved-search alerts, open-house reminders, seller monthly) as its building blocks. Do not send anything in my name that I have not approved word for word. Verify each sequence end to end with dummy SMTP/Twilio before reporting it done."
+    },
+    {
+      "id": "ff-03",
+      "title": "Per-lead market-report subscription",
+      "group": "Decisions needed — the owner must decide before building",
+      "status": "DORMANT",
+      "why": "Cadence and delivery route are undecided.",
+      "blocker": "Which cadence, and whether it rides the existing saved-search alerts runner or runs as its own scheduled job.",
+      "prompt": "Go ahead and build per-lead market-report subscriptions: a scheduled market-report email for each subscribed lead's area, on the cadence I choose [Friday / 1st and 15th / 1st of the month — owner to state which], [riding the existing alerts runner / as its own scheduled job — owner to state which], built only from that lead's area data, with an unsubscribe that works. Verify with a dry run before reporting it done."
+    },
+    {
+      "id": "ff-04",
+      "title": "Multi-agent lead routing",
+      "group": "Decisions needed — the owner must decide before building",
+      "status": "DORMANT",
+      "why": "The package has one owner sign-in, and all admin endpoints are session-gated to that sign-in, so lead retrieval is already owner-only in the package. Multi-agent routing needs a team decision, and inventing a multi-agent system unasked would weaken that gating.",
+      "blocker": "Do you want multiple agent accounts at all, and if so, which routing rule (round-robin / weighted / geographic) and who the agents are? Note: never auto-assign or round-robin by default in the current single-owner form.",
+      "prompt": "Go ahead and build multi-agent lead routing: [round-robin / weighted / geographic — owner to state which] assignment of new leads to the agents I name, with each agent seeing only their own leads in the CRM, while keeping every admin endpoint behind agent sign-in. Do not weaken the existing session gating. Verify with two test agents before reporting it done."
+    },
+    {
+      "id": "ff-05",
+      "title": "Map / polygon-draw search",
+      "group": "Decisions needed — the owner must decide before building",
+      "status": "DORMANT",
+      "why": "Needs a map provider choice and confirmation that the Spark feed query supports geo/polygon filters. Neither is decided or confirmed, and neither is guessed.",
+      "blocker": "Which map provider, and confirmation of Spark geo/polygon support (or an alternative area source if Spark does not support it).",
+      "prompt": "Go ahead and build map / polygon-draw search: a map UI where a visitor draws an area and sees listings inside it, using [map provider — owner to state which] and Spark geo/polygon filters [confirmed / alternative source — owner to state which], for-sale and county-scoped exactly like the existing search, 24 per page, low-to-high default. Do not guess the provider or the filter support. Verify with a drawn-area search before reporting it done."
+    },
+    {
+      "id": "ff-06",
+      "title": "AI texting concierge (GeekAI / CINC Alex class)",
+      "group": "Decisions needed — the owner must decide before building",
+      "status": "DORMANT",
+      "why": "The research shortlist itself says buy via API/vendor rather than build, and no vendor or buy/build decision has been made.",
+      "blocker": "Buy via a vendor API, build it, or skip it — and if buying, which vendor.",
+      "prompt": "Go ahead and build the AI texting concierge (GeekAI / CINC Alex pattern): [buy via vendor API — vendor named by owner / build it — owner to state which] a texting concierge that follows up leads by text, pauses other automation while it works, and mutes itself the moment a human takes over. It must never send a text in my name that I have not approved, and it must never impersonate a human. Verify pause-on-human-takeover before reporting it done."
+    },
+    {
+      "id": "ff-07",
+      "title": "Our Listings button",
+      "group": "Decisions needed — the owner must decide before building",
+      "status": "DORMANT",
+      "why": "Awaiting the owner's decision. No build has been started, and no behavior is guessed.",
+      "blocker": "Add the button or not, and where it sits in the navigation.",
+      "prompt": "Go ahead and build the Our Listings button: a button on the public site [navigation position — owner to state which] that shows only this brokerage's own listings, for-sale only, county-scoped, 24 per page, low-to-high default, exactly like the other feeds. Verify it shows only our listings before reporting it done."
+    },
+    {
+      "id": "ff-08",
+      "title": "Real Facebook / Google sign-in (OAuth apps)",
+      "group": "Dependencies — blocked on something the owner (or a provider) must supply",
+      "status": "DORMANT",
+      "why": "No real OAuth apps exist yet. Manual registration works; social registration is mock until real apps are supplied.",
+      "blocker": "Real Facebook and Google OAuth apps (client IDs/secrets registered for the site's domain), supplied through the server `.env` / Configuration only — never in chat or in a repo.",
+      "prompt": "Go ahead and build real Facebook / Google sign-in: replace the mock/demo social sign-in with real OAuth apps, using the client IDs and secrets I supply through the server .env / Configuration only, tested end to end with a real Facebook login and a real Google login, with manual registration still working as a fallback. Never put a secret in chat or in the repo. Verify both logins before reporting it done."
+    },
+    {
+      "id": "ff-09",
+      "title": "BeachesMLS footer sentence + logo (official IDX disclaimer)",
+      "group": "Dependencies — blocked on something the owner (or a provider) must supply",
+      "status": "DORMANT",
+      "why": "The prescribed sentence and logo were researched (see research notes, beachesmls-idx-footer-disclosure, Oct 24, 2026) but the footer is deliberately not edited before the owner says so.",
+      "blocker": "Go-ahead to use the official sentence and logo, and the logo file (or confirmation of which researched version to use).",
+      "prompt": "Go ahead and build the BeachesMLS footer: replace the footer's IDX disclaimer with the official BeachesMLS-prescribed sentence and logo exactly as researched, with no other footer changes. Verify the sentence and logo render on every public page before reporting it done."
+    },
+    {
+      "id": "ff-10",
+      "title": "Meta Model API key / signup for Marina ($20 launch credits)",
+      "group": "Dependencies — blocked on something the owner (or a provider) must supply",
+      "status": "DORMANT",
+      "why": "The key is missing and the signup is still open. Rules-first behavior works without the key; the AI step does not.",
+      "blocker": "The Meta Model API key (through Configuration → Marina AI, server-side only, never in chat), and/or confirmation to complete the preview signup for the launch credits.",
+      "prompt": "Go ahead and build the Meta Model API connection for Marina: enable the AI decipher layer with the API key I supply through Configuration → Marina AI (server-side only, never in chat), keeping rules in front, AI extracting criteria only when rules cannot read a message, the site's own builder making the link, with a reflect-back summary and human fallback. Also complete the Meta Model API preview signup for the $20 launch credits if it is still open. Verify with the Test AI connection button and a garbled-message test before reporting it done."
+    },
+    {
+      "id": "ff-11",
+      "title": "GitHub push (private-repo backup)",
+      "group": "Dependencies — blocked on something the owner (or a provider) must supply",
+      "status": "DORMANT",
+      "why": "No GitHub login is saved, a push needs the owner's sign-in / personal access token (a password no longer works for git push), the prepared backup is stale relative to later builds, and the proposed repo name `second-shore-55-idx` was never confirmed as final.",
+      "blocker": "GitHub sign-in / personal access token (through the secure sign-in flow, never in chat), confirmation of the private repo name, and a go-ahead to refresh the backup first.",
+      "prompt": "Go ahead and build the GitHub push: refresh the local backup from the current package (excluding data/, .env, node_modules/, tests/, logs), secret-scan it, and push it to the private GitHub repository [name — owner to confirm] using the sign-in / personal access token I supply through the secure flow. Never put a token in chat or in the repo. Verify the pushed tree matches the package before reporting it done."
+    },
+    {
+      "id": "ff-12",
+      "title": "Scheduled continuous content write-ups (MCP plugin, live)",
+      "group": "Dependencies — blocked on something the owner (or a provider) must supply",
+      "status": "DORMANT",
+      "why": "The plugin itself is built, but it is not live: it needs the package deployed to Lightsail, a real MCP secret generated on the server, a Vault connection for the site's domain, and a schedule set. None of those exist yet. MCP reaches the hosted site only, not the Muse-hosted artifact.",
+      "blocker": "Deploy go-ahead, then a real MCP secret generated on the server (Configuration → MCP Keys, shown once, copied into the Secure Vault before leaving the page), the Vault connection, and the schedule + page scope + publish mode (draft-only, or pre-authorized publish-one-at-a-time after a clean self-check).",
+      "prompt": "Go ahead and build scheduled continuous content write-ups: deploy the package to Lightsail, generate a real MCP secret on the server and register the Vault connection, prove access with a harmless read, then set a schedule [schedule and page scope — owner to state which] on which Muse writes continuous pages via MCP, draft-first, one page at a time, self-checked per page from already-compiled dossiers only, never a bulk dump, never mined from listings, reporting drafted / published / skipped-as-unverified after every run. Never put a secret in chat, in a repo, or in a job's instructions."
+    },
+    {
+      "id": "ff-13",
+      "title": "Owner-only lock on lead retrieval",
+      "group": "Pre-launch / partial features — built in part, not finished",
+      "status": "DORMANT",
+      "why": "On the live artifact this is an open pre-launch item. In this package the equivalent is already session-gated: every admin endpoint sits behind the agent sign-in (`assertAgent` / `isAdmin`, signed-out calls refused with \"Agent sign-in required\"). The remaining question is only whether the owner wants a stricter owner-vs-agent distinction beyond the single sign-in — which is the multi-agent decision (item 4), not a separate weakening.",
+      "blocker": "Single-owner session gating as-is, or a stricter owner-only lock (which implies the multi-agent decision).",
+      "prompt": "Go ahead and build the owner-only lock on lead retrieval: gate inquiries, registrations, config, CMS writes, and live-chat agent actions to the site owner only, on top of the existing agent sign-in, without breaking the agent workflows that already use those actions. Verify signed-out calls are refused and owner calls work before reporting it done."
+    },
+    {
+      "id": "ff-14",
+      "title": "Live SMTP / Twilio proof on the deployed server",
+      "group": "Pre-launch / partial features — built in part, not finished",
+      "status": "DORMANT",
+      "why": "The buttons and the plumbing (SMTP, Twilio, hot-lead and speed-to-lead SMS paths) are operational and dependency-gated in the package, verified against a dummy sink. They have never been proven on the deployed server because the server does not exist yet.",
+      "blocker": "SMTP host, port, encryption, username, password, From name/email, reply-to, owner alert email; Twilio enabled plus Account SID, auth token, From number, alert phone — all through Configuration / server `.env` only.",
+      "prompt": "Go ahead and build the live SMTP / Twilio proof: on the deployed server, with the SMTP and Twilio credentials I supply through Configuration / server .env only, run Send test email and Send test text and prove a welcome email, a hot-lead alert, and a saved-search alert all deliver. Never fake a send; a missing credential must show its exact missing-dependency state. Verify real delivery before reporting it done."
+    },
+    {
+      "id": "ff-15",
+      "title": "Live Chat \"loading conversation\" fix",
+      "group": "Pre-launch / partial features — built in part, not finished",
+      "status": "DORMANT",
+      "why": "Visitor chat worked via API on a local server; the agent side likely shows blank on a signed-out / expired session (admin chats return \"Agent sign-in required\" and the admin UI returns silently on non-200). No fix has been built and nothing has been browser-verified. Do not claim this as fixed until it is.",
+      "blocker": "Nothing, unless a live reproduction is needed — a signed-in agent session on the deployed site to reproduce against.",
+      "prompt": "Go ahead and build the Live Chat loading fix: reproduce the \"loading conversation\" symptom with a signed-in agent session, fix the agent-side chat list so a signed-out or expired session shows a sign-in prompt instead of a blank list, and verify a visitor chat loads end to end (start, visitor message, agent reply, close) with no console errors before reporting it done."
+    },
+    {
+      "id": "ff-16",
+      "title": "Hot-lead behavior flags at the top (of the CRM)",
+      "group": "Pre-launch / partial features — built in part, not finished",
+      "status": "DORMANT",
+      "why": "Hot-lead reasons already exist in the CRM (same property 3+ times, 10+ views/week, active 3+ days/week, returning after 14+ days, favoriting, saving a search, any request, seller valuation, mortgage estimate). The separate top-of-CRM flagging surface has not been built.",
+      "blocker": "Which behaviors get top flags, and whether flags also surface in saved-search alerts.",
+      "prompt": "Go ahead and build hot-lead behavior flags at the top: a distinct flagging surface at the top of the Leads CRM (and in saved-search alerts if I say so) for the hot behaviors I name [owner to list which], built on the hot-lead reasons that already exist, agent-only, never client-facing. Verify each flag fires on its behavior before reporting it done."
+    },
+    {
+      "id": "ff-17",
+      "title": "Periodic status-change re-check (viewed listings)",
+      "group": "Pre-launch / partial features — built in part, not finished",
+      "status": "DORMANT",
+      "why": "Pulse / activity logging records that a client viewed a listing, and Likes/Dislikes are kept by listing key with live details fetched on open. A separate periodic status-change monitor has not been built, and must not be claimed as finished.",
+      "blocker": "Re-check frequency, and whether the note fires on every status change or only on changes to favorites / liked listings.",
+      "prompt": "Go ahead and build the periodic status-change re-check: on the schedule I choose [frequency — owner to state which], re-check listings that CRM leads have viewed, and note any status change on that lead's agent-only CRM timeline, [every viewed listing / favorites and liked listings only — owner to state which], never client-facing, page-sized feed queries only, stopping on the first feed rate limit. Verify a status change is noted before reporting it done."
+    },
+    {
+      "id": "ff-18",
+      "title": "Fully custom-designed front pages",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "The owner stated the current template + CMS is interim and the redesign must not be built unasked.",
+      "blocker": "A design direction / brief, and an explicit go-ahead — this item must never start on its own.",
+      "prompt": "Go ahead and build the fully custom-designed front pages: replace the interim template + CMS front pages with the custom design in the brief I supply, keeping every existing feature operational (search, guides, portal, CRM, chat, MCP) and the universal spin-off rule (branding in Configuration/store/.env only, never hard-coded). Verify every existing feature still works before reporting it done."
+    },
+    {
+      "id": "ff-19",
+      "title": "Branded consumer app",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item in the research. Not built, not guessed, and not claimed to exist.",
+      "blocker": "Build a native app, buy a vendor app, or skip it — and if buying, which vendor.",
+      "prompt": "Go ahead and build the branded consumer app: [build / buy via vendor — owner to state which, vendor named if buying] a branded app carrying search, favorites, and saved-search alerts, signed in with the same visitor accounts as the website, for-sale and county-scoped exactly like the site. Verify sign-in, search, and favorites sync before reporting it done."
+    },
+    {
+      "id": "ff-20",
+      "title": "Managed PPC / social ads",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item. No ad account, budget, or campaign has been set up.",
+      "blocker": "Budget, target areas, and whether to manage in-house or via a vendor/agency.",
+      "prompt": "Go ahead and build managed PPC / social ads: set up [in-house / vendor — owner to state which] pay-per-click and social campaigns for the areas and budget I supply, landing on the site's campaign landing pages, with visits and signups tagged on lead timelines. Verify a test ad lands and tags correctly before reporting it done."
+    },
+    {
+      "id": "ff-21",
+      "title": "Dialer",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item. No dialer provider has been chosen.",
+      "blocker": "Which dialer provider, and whether it logs calls to the lead timeline.",
+      "prompt": "Go ahead and build the dialer: a click-to-call dialer in the Leads CRM using [provider — owner to state which], logging each call to that lead's timeline, agent-only, with no call made without the agent tapping to call. Verify a test call logs before reporting it done."
+    },
+    {
+      "id": "ff-22",
+      "title": "Video messaging",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item. No video provider has been chosen.",
+      "blocker": "Which video provider, and where videos are recorded and stored.",
+      "prompt": "Go ahead and build video messaging: video messages agents can record and send to leads using [provider — owner to state which], with the video linked on that lead's timeline, agent-only creation, and no message sent in my name that I have not approved. Verify a test video sends and links before reporting it done."
+    },
+    {
+      "id": "ff-23",
+      "title": "Transaction / deals dashboard",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item. The site has a Leads CRM, not a transaction dashboard, and no deal pipeline has been specified.",
+      "blocker": "Which deal stages to track, and whether it connects to the existing CRM records.",
+      "prompt": "Go ahead and build the transaction / deals dashboard: a dashboard tracking deals from contract to close in the stages I name [owner to list stages], linked to the existing CRM records where a lead becomes a deal, agent-only. Verify a test deal moves through every stage before reporting it done."
+    },
+    {
+      "id": "ff-24",
+      "title": "PROLINC",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item. Its exact scope for this brokerage has not been specified, and nothing is guessed about it.",
+      "blocker": "What PROLINC should do for this brokerage, and the vendor account / access for it.",
+      "prompt": "Go ahead and build PROLINC: integrate PROLINC for this brokerage [scope and vendor access — owner to state which], agent-only where it touches lead data, with no lead data sent to a vendor without my explicit approval of that destination. Verify the integration end to end before reporting it done."
+    },
+    {
+      "id": "ff-25",
+      "title": "Cash Offer 16-question funnel",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item. No funnel questions or offer logic have been specified for this brokerage.",
+      "blocker": "The 16 questions, the offer logic, and whether offers are computed or agent-reviewed.",
+      "prompt": "Go ahead and build the Cash Offer 16-question funnel: a guided questionnaire with the 16 questions I supply, [computed offer / agent-reviewed offer — owner to state which], filing the result as a seller lead in the CRM, with the estimate labelled as a rough estimate, not an appraisal. Verify the full 16-question flow before reporting it done."
+    },
+    {
+      "id": "ff-26",
+      "title": "Lead Ponds",
+      "group": "Later-phase / vendor items — buy, or build much later, not now",
+      "status": "DORMANT",
+      "why": "Vendor / later-phase item, and it conflicts with the current single-owner form (no team, no routing). It needs the team decision first (item 4).",
+      "blocker": "Team structure first (item 4), then which ponds exist and who can claim from each.",
+      "prompt": "Go ahead and build Lead Ponds: shared lead pools [ponds and claiming rules — owner to state which], built on the multi-agent structure from the routing decision, with every claim logged on the lead's timeline, agent-only. Verify a lead can be claimed from a pond and the claim logs before reporting it done."
+    }
+  ]
+}

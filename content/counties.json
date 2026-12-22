@@ -1,0 +1,230 @@
+[
+  {
+    "slug": "palm-beach",
+    "name": "Palm Beach County",
+    "feedName": "Palm Beach",
+    "intro": "The longest list on this site, from 1960s condo villages to neighborhoods still being built.",
+    "overview": "Most of the county's 55+ communities sit west of Interstate 95, between Boca Raton and Lake Worth Road. That is where large farm and pasture tracts were turned into planned neighborhoods from the 1970s on. Delray Beach and Boynton Beach have the longest lists.\n\nThe choices fall into three broad kinds. The oldest are condo villages, with small apartments in two- to four-story buildings and shared clubhouses. Next came villa and patio-home communities in the 1980s and 1990s. From the late 1990s on, builders such as GL Homes and Ansca put up detached houses around a single large clubhouse.\n\nMailing addresses can mislead you here. A home with a Lake Worth, Delray Beach or Boynton Beach address is often outside the city limits, in unincorporated county land. That affects who provides services and which local taxes apply. The county property appraiser's record for the address shows which one it is.",
+    "regions": [
+      {
+        "name": "Boca Raton and Delray Beach",
+        "cities": [
+          "boca-raton",
+          "delray-beach"
+        ],
+        "text": "The south end has the two very large condo villages, Century Village and Kings Point, along with villa communities and newer detached homes."
+      },
+      {
+        "name": "Boynton Beach",
+        "cities": [
+          "boynton-beach"
+        ],
+        "text": "Most of the GL Homes Valencia neighborhoods are here, west of the Turnpike or close to it. Older co-op and condo villages sit nearer the coast."
+      },
+      {
+        "name": "Lake Worth, Greenacres and Palm Springs",
+        "cities": [
+          "lake-worth",
+          "lake-worth-beach",
+          "greenacres",
+          "palm-springs"
+        ],
+        "text": "The middle of the county has everything from lakeside one-bedroom condos to large clubhouse communities along Lyons Road."
+      },
+      {
+        "name": "West Palm Beach and the western suburbs",
+        "cities": [
+          "west-palm-beach",
+          "royal-palm-beach",
+          "wellington",
+          "westlake"
+        ],
+        "text": "Century Village anchors this area. Westlake and Wellington have fewer choices, but the homes are newer."
+      },
+      {
+        "name": "Palm Beach Gardens",
+        "cities": [
+          "palm-beach-gardens"
+        ],
+        "text": "The north end has one confirmed community so far, inside the Avenir development on Northlake Boulevard."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does the county have 55+ communities close to the beach?",
+        "a": "A few older condo communities are east of Interstate 95, such as Sterling Village in Boynton Beach and Tropic Bay in Delray Beach. The larger clubhouse communities are farther west, where the land was open."
+      },
+      {
+        "q": "Can I register to vote or file for homestead with a western address?",
+        "a": "Yes. The county handles both, whether or not the home is inside a city. The homestead application goes to the Palm Beach County Property Appraiser by March 1 of the tax year."
+      }
+    ]
+  },
+  {
+    "slug": "broward",
+    "name": "Broward County",
+    "feedName": "Broward",
+    "intro": "Mostly condos, many of them in very large villages from the 1970s and 1980s, with a few places that have houses.",
+    "overview": "If a condo is what you want, Broward has plenty. Several of its 55+ villages have thousands of apartments each: Century Village in Deerfield Beach and again in Pembroke Pines, Sunrise Lakes, Wynmoor and Kings Point. Most were built between the late 1960s and the 1990s.\n\nHouses are harder to find. Isles of Tamarac, Paradise Gardens in Margate, part of Lauderdale West and part of Leisureville have older ones. Four Seasons at Parkland is the newest community on our Broward list, with houses started in 2015.\n\nOlder buildings mean more homework. Florida requires a milestone inspection for condo and co-op buildings of three stories or more once they reach a set age, and Broward has its own building safety inspection program too. Ask which reports are finished, what they found and whether the repairs are paid for.\n\nTamarac needs special care. Some of its neighborhoods are 55+ only in certain sections, and we left those out because we couldn’t settle which ones.",
+    "regions": [
+      {
+        "name": "Pembroke Pines and the southeast",
+        "cities": [
+          "pembroke-pines",
+          "hallandale-beach",
+          "dania-beach"
+        ],
+        "text": "Pembroke Pines has the most choices in the county’s south end. The coastal cities have smaller mid-rise condo communities."
+      },
+      {
+        "name": "Tamarac, Margate and Coconut Creek",
+        "cities": [
+          "tamarac",
+          "margate",
+          "coconut-creek"
+        ],
+        "text": "The middle of the county’s 55+ map: big condo villages, plus two communities of detached houses."
+      },
+      {
+        "name": "Sunrise, Plantation and Lauderhill",
+        "cities": [
+          "sunrise",
+          "plantation",
+          "lauderhill",
+          "lauderdale-lakes"
+        ],
+        "text": "Older condos near Oakland Park Boulevard and Sunset Strip, and a community of small houses and villas in Plantation."
+      },
+      {
+        "name": "Deerfield Beach, Pompano Beach and Fort Lauderdale",
+        "cities": [
+          "deerfield-beach",
+          "pompano-beach",
+          "fort-lauderdale"
+        ],
+        "text": "A very large condo village, a 1960s golf community and co-op towers near the ocean."
+      },
+      {
+        "name": "Parkland",
+        "cities": [
+          "parkland"
+        ],
+        "text": "One community of newer houses at the northwest edge of the county."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which Broward cities have 55+ houses, not just condos?",
+        "a": "On our checked list: Tamarac, Margate, Plantation, Pompano Beach and Parkland."
+      },
+      {
+        "q": "When is the senior tax exemption due in Broward?",
+        "a": "The Broward County Property Appraiser lists March 1 as the deadline to file on time for homestead, senior and other exemptions. The senior exemption has an age rule of 65 and an income limit that changes each year."
+      },
+      {
+        "q": "Why is a community I know missing from the Broward list?",
+        "a": "We add a place only when its age rule is confirmed. The Mainlands in Tamarac and Palm-Aire in Pompano Beach are two examples with mixed rules, so ask the association for the building or section you have in mind."
+      }
+    ]
+  },
+  {
+    "slug": "miami-dade",
+    "name": "Miami-Dade County",
+    "feedName": "Miami-Dade",
+    "intro": "A short list for now: two condo communities in the north and one manufactured home community in Homestead.",
+    "overview": "Miami-Dade has more people than any other Florida county, but it has far fewer 55+ communities than Broward or Palm Beach County. We could confirm three. Star Lakes Estates and Biscaya are condos near the Broward line. Gateway West is at the other end of the county, in Homestead.\n\nThat doesn’t mean there are no others. Some condo ads use words like “mature” or “quiet,” which is not the same as a recorded age policy. We left those buildings out.\n\nOlder buildings in Miami-Dade go through recertification, a county program that began long before the state’s newer inspection law. Ask for the latest recertification report and the reserve study before you make an offer on a condo.\n\nIf the list is too short for you, southern Broward is close. Hallandale Beach, Dania Beach and Pembroke Pines all have confirmed 55+ condos.",
+    "regions": [
+      {
+        "name": "North Miami-Dade and Aventura",
+        "cities": [
+          "miami",
+          "aventura"
+        ],
+        "text": "Two condo communities from the 1960s and 1970s, both close to the county line."
+      },
+      {
+        "name": "Homestead",
+        "cities": [
+          "homestead"
+        ],
+        "text": "One community of manufactured homes where owners buy the land as well."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are all Miami-Dade listings in this search?",
+        "a": "They depend on the MLS feed. The two South Florida MLS systems, BeachesMLS and MIAMI MLS, merged in 2026, and the association says listing feeds carry both. Before this site goes live, the brokerage must confirm that its own feed does."
+      },
+      {
+        "q": "What is building recertification?",
+        "a": "It’s a review by an engineer or architect of a building’s structure and electrical system, required by the county once the building reaches a certain age and repeated later. The association has the report."
+      }
+    ]
+  },
+  {
+    "slug": "martin",
+    "name": "Martin County",
+    "feedName": "Martin",
+    "intro": "Ten confirmed communities, nearly all in Stuart, with several condos on or near the St. Lucie River.",
+    "overview": "Stuart is the center of 55+ living in Martin County. Nine of the ten communities we confirmed are there, and the tenth is in Hobe Sound. Most are low condo buildings from the 1970s and 1980s.\n\nWater is the draw for some of them. Monterey Yacht & Country Club, Circle Bay and The Windjammer are along Southwest Palm City Road by the South Fork of the St. Lucie River. Rules for docks and boat slips differ at each one, so ask before you count on a space.\n\nMartin County is smaller than the counties to its south, and it has fewer homes for sale at any one time. If you have a community in mind, a saved search is more useful here than checking once a week.\n\nDetached 55+ houses are scarce in the county. If that’s what you want, Port St. Lucie is just to the north and has more than a dozen communities of newer houses.",
+    "regions": [
+      {
+        "name": "Stuart",
+        "cities": [
+          "stuart"
+        ],
+        "text": "Condos by the river, near Southeast Ocean Boulevard and in the south end of town, plus one manufactured home community."
+      },
+      {
+        "name": "Hobe Sound",
+        "cities": [
+          "hobe-sound"
+        ],
+        "text": "One small community of attached villas in the southern part of the county."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is there a senior center in Martin County?",
+        "a": "Yes. The Council on Aging of Martin County runs the Kane Center at 900 SE Salerno Road in Stuart. It also has outreach sites in Hobe Sound, Jensen Beach, East Stuart and Indiantown."
+      },
+      {
+        "q": "Can I keep a boat at a 55+ community in Stuart?",
+        "a": "At some. Circle Bay and The Windjammer both have docks. Find out whether a slip comes with the condo, is assigned by the association or has a waiting list, and what size boat is allowed."
+      }
+    ]
+  },
+  {
+    "slug": "st-lucie",
+    "name": "St. Lucie County",
+    "feedName": "St. Lucie",
+    "intro": "The place to look for newer 55+ houses, with several communities still under construction in Port St. Lucie.",
+    "overview": "St. Lucie County is where much of the newer 55+ building on this part of the coast is happening. Most of it is in the western part of Port St. Lucie, in two very large planned developments called Tradition and Riverland. The homes there are mainly one-story houses from 2006 to the present.\n\nThe county has older choices too. St. Lucie West has two communities from the 1990s and early 2000s. Savanna Club, east of there, and Spanish Lakes in Fort Pierce have manufactured homes. The Colonnades has condos on Hutchinson Island.\n\nNew construction needs a different set of questions. Is the builder still selling, and will you be competing with it when you resell? When do the owners take over the association? What does the tax bill add for roads, drainage or other district costs?\n\nManufactured homes raise another one. If the land under the home is leased, you pay rent for it, and that amount can change. Find that out before you compare prices.",
+    "regions": [
+      {
+        "name": "Port St. Lucie",
+        "cities": [
+          "port-st-lucie"
+        ],
+        "text": "Thirteen communities, grouped mainly in Tradition, Riverland and St. Lucie West."
+      },
+      {
+        "name": "Fort Pierce and Hutchinson Island",
+        "cities": [
+          "fort-pierce"
+        ],
+        "text": "Condos on the barrier island and manufactured homes north of the city."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are Tradition and Riverland?",
+        "a": "They are large planned developments in western Port St. Lucie. Each contains many neighborhoods, and only some are 55+. The guide for each community on this site covers one neighborhood, not the whole development."
+      },
+      {
+        "q": "Are builder homes in this search?",
+        "a": "Only if the builder puts them in the MLS, and many don’t. Resales by owners are listed. For a brand-new home, call the builder’s sales office too, and ask about using your own agent before your first visit."
+      }
+    ]
+  }
+]
